@@ -1,0 +1,10 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tooling and build output
+.claude/
+node_modules/
+*.zip
+*.log

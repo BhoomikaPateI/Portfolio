@@ -1,0 +1,71 @@
+# Deploying bhoomikapatel.com (two Hostinger accounts)
+
+- **Account B** owns the domain `bhoomikapatel.com` (it was purchased there).
+- **Account A** hosts the website files.
+
+The site is static (HTML/CSS/JS), so it doesn't need a build step, a database or Node. Any Hostinger web hosting plan works.
+
+Upload package: `D:\Portfolio\bhoomikapatel-site.zip` contains `index.html`, `favicon.svg` and `assets/`.
+
+---
+
+## Step 1: Add the website in Account A (hosting)
+
+1. Log in to **Account A** and go to **hPanel → Websites → Add website**.
+2. Choose **Custom website / Empty website**. When asked for a domain, choose **Use an existing domain** and enter `bhoomikapatel.com`.
+3. Hostinger will say the domain isn't pointed yet. That's expected. Write down:
+   - the **nameservers** (usually `ns1.dns-parking.com` and `ns2.dns-parking.com`), and
+   - the **website IP address** (hPanel → Websites → your site → Dashboard → Plan details).
+
+## Step 2: Point the domain from Account B
+
+Log in to **Account B → Domains → bhoomikapatel.com**. Pick **one** option.
+
+### Option A: Change nameservers (simplest)
+1. Open **DNS / Nameservers → Change nameservers**.
+2. Enter the two nameservers from Step 1 and save.
+3. DNS for the domain is now managed from Account A.
+
+### Option B: Keep nameservers and edit DNS records
+In **Account B → Domains → bhoomikapatel.com → DNS records**:
+
+| Type  | Name  | Points to                   | TTL  |
+|-------|-------|-----------------------------|------|
+| A     | `@`   | *IP address from Account A* | 3600 |
+| CNAME | `www` | `bhoomikapatel.com`         | 3600 |
+
+Delete any **other** A record on `@` and any other CNAME or A record on `www` (for example the default parking records).
+
+> Propagation usually takes 15 minutes to a few hours, and up to 24 hours at most. Check progress at <https://dnschecker.org> by searching `bhoomikapatel.com`.
+
+## Step 3: Upload the files (Account A)
+
+1. **Account A → Files → File Manager → `public_html`**.
+2. Delete the placeholder `default.php` or `index.php`.
+3. Upload `bhoomikapatel-site.zip`, right-click it and choose **Extract** into `public_html`.
+4. Check that `index.html`, `favicon.svg` and `assets/` sit **directly inside** `public_html`, not inside a subfolder. Then delete the zip.
+
+## Step 4: Turn on SSL (HTTPS)
+
+In **Account A → Websites → your site → Security → SSL**, install the free SSL certificate for `bhoomikapatel.com` and `www`. It can only be issued **after** DNS points to Account A.
+
+## Step 5: Upload `.htaccess` (only after SSL shows "Active")
+
+Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https://www.bhoomikapatel.com` and adds caching. If you upload it before SSL is active, the site won't load.
+
+## Step 6: Check it's working
+
+- `https://www.bhoomikapatel.com` loads with a padlock.
+- `http://bhoomikapatel.com` redirects to `https://www.bhoomikapatel.com`.
+- The dark, light and white theme buttons work.
+- "View the workflow" and "View the Clay table" open the screenshots.
+- The email buttons open a message to itsbhoomikapatel@gmail.com.
+
+---
+
+## Updating the site later
+- **Manual:** re-zip `index.html`, `favicon.svg` and `assets/`, then upload and extract in `public_html` (overwrite the existing files).
+- **Auto-deploy from GitHub:** push the repo to `https://github.com/BhoomikaPateI/Portfolio`. Then in **Account A → hPanel → Advanced → Git**, add the repository (branch `main`, directory empty) and enable **Auto Deployment** with the webhook in GitHub → Settings → Webhooks. `public_html` must be empty for the first Git deploy. If the repo is private, add Hostinger's SSH key under GitHub → Settings → Deploy keys.
+
+## Alternative: keep everything in one account
+Ask Hostinger support (from Account B) to move the domain to Account A. After the move, skip Step 2, because the domain and hosting will be in the same account.
