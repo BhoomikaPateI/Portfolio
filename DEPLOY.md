@@ -5,7 +5,7 @@
 
 The site is static (HTML/CSS/JS), so it doesn't need a build step, a database or Node. Any Hostinger web hosting plan works.
 
-Upload package: `D:\Portfolio\bhoomikapatel-site.zip` contains `index.html`, `favicon.svg` and `assets/`.
+Upload package: `D:\Portfolio\bhoomikapatel-site.zip` must contain `index.html`, `favicon.svg`, `assets/` and `projects/`. Re-zip it after any change, because an older zip will not include the project pages.
 
 ---
 
@@ -43,7 +43,7 @@ Delete any **other** A record on `@` and any other CNAME or A record on `www` (f
 1. **Account A → Files → File Manager → `public_html`**.
 2. Delete the placeholder `default.php` or `index.php`.
 3. Upload `bhoomikapatel-site.zip`, right-click it and choose **Extract** into `public_html`.
-4. Check that `index.html`, `favicon.svg` and `assets/` sit **directly inside** `public_html`, not inside a subfolder. Then delete the zip.
+4. Check that `index.html`, `favicon.svg`, `assets/` and `projects/` sit **directly inside** `public_html`, not inside a subfolder. Then delete the zip.
 
 ## Step 4: Turn on SSL (HTTPS)
 
@@ -64,7 +64,7 @@ Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https:/
 ---
 
 ## Updating the site later
-- **Manual:** re-zip `index.html`, `favicon.svg` and `assets/`, then upload and extract in `public_html` (overwrite the existing files).
+- **Manual:** re-zip `index.html`, `favicon.svg`, `assets/` and `projects/`, then upload and extract in `public_html` (overwrite the existing files).
 - **Auto-deploy from GitHub:** push the repo to `https://github.com/BhoomikaPateI/Portfolio`. Then in **Account A → hPanel → Advanced → Git**, add the repository (branch `main`, directory empty) and enable **Auto Deployment** with the webhook in GitHub → Settings → Webhooks. `public_html` must be empty for the first Git deploy. If the repo is private, add Hostinger's SSH key under GitHub → Settings → Deploy keys.
 
 ## Alternative: keep everything in one account
