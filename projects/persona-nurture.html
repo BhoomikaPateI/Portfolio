@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Persona nurture, sales handoff and recycle in HubSpot | Bhoomika Patel</title>
+  <meta name="description" content="A 27-step HubSpot Marketing Hub workflow that nurtures guide downloads by role, hands only engaged leads to an SDR and moves cold leads to long-term nurture. With a flow chart and a nurture funnel calculator." />
+  <link rel="canonical" href="https://www.bhoomikapatel.com/projects/persona-nurture.html" />
+  <meta name="theme-color" content="#050B1A" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Persona nurture, sales handoff and recycle in HubSpot | Bhoomika Patel" />
+  <meta property="og:description" content="A 27-step HubSpot Marketing Hub workflow that nurtures guide downloads by role, hands only engaged leads to an SDR and moves cold leads to long-term nurture. With a flow chart and a nurture funnel calculator." />
+  <meta property="og:url" content="https://www.bhoomikapatel.com/projects/persona-nurture.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('bp-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light' && t !== 'white') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/case.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Bhoomika Patel, home">
+        <span class="logo-mark" aria-hidden="true">BP</span>
+        <span class="logo-text">Bhoomika Patel</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html#work" data-nav aria-current="true">Work</a></li>
+          <li><a href="../index.html#journey" data-nav>Experience</a></li>
+          <li><a href="../index.html#skills" data-nav>Skills</a></li>
+          <li><a href="../index.html#services" data-nav>Services</a></li>
+          <li><a href="../index.html#about" data-nav>About</a></li>
+          <li><a href="../index.html#contact" class="nav-cta" data-nav>Let's talk</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switch" role="group" aria-label="Colour theme">
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-set="white" aria-pressed="false" aria-label="White theme" title="White">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+          </button>
+        </div>
+        <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-menu-btn>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ PROJECT HERO ============ -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <a class="text-link back-link" href="../index.html#work">← All projects</a>
+        <p class="kicker"><span>08</span> Project · HubSpot Marketing Hub</p>
+        <h1 class="case-title" id="case-title">Only engaged leads reach sales.</h1>
+        <p class="case-lede">A guide download starts an email nurture written for the lead's role. Engaged leads are handed to an SDR as MQLs, and cold leads move to a long-term nurture list.</p>
+        <dl class="case-stats">
+          <div><dt>Nurture emails</dt><dd>4</dd></div>
+          <div><dt>Personas</dt><dd>3</dd></div>
+          <div><dt>Workflow steps</dt><dd>27</dd></div>
+          <div><dt>Days to the final check</dt><dd>12</dd></div>
+        </dl>
+        <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="../assets/img/logos/hubspot.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />HubSpot Marketing Hub</li></ul>
+        <p class="case-meta">Demo build for a sample scenario, not client work. Tested twice on real form submissions on December 12, 2026. The buttons in the demo emails link to placeholder pages.</p>
+        <nav class="case-toc" aria-label="On this page">
+          <a href="#problem">Problem</a><a href="#build">What I built</a><a href="#flow">Flow chart</a><a href="#estimate">Calculator</a><a href="#setup">Setup</a><a href="#test">Live test</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="case-sec" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>01</span> Problem</p>
+          <h2 class="case-h2" id="problem-title">The problem.</h2>
+        </header>
+        <div class="pair">
+          <article class="card card-key" data-reveal>
+            <h3>What goes wrong</h3>
+            <p class="card-lead">Content leads are usually passed to sales the moment they download something, or they sit untouched. This flow warms each lead by role, hands over only the ones who engage, and keeps the rest in marketing.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3>The scenario</h3>
+            <p>A Factory IoT vendor (machine and downtime monitoring) that sells to manufacturers. Leads download a downtime cost guide through a HubSpot form that asks for name, email and job title.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT I BUILT ============ -->
+    <section class="case-sec" id="build" aria-labelledby="build-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>02</span> Build</p>
+          <h2 class="case-h2" id="build-title">What I built.</h2>
+          <p>The nurture runs on one form, four automated emails, one static list and one 27-step workflow.</p>
+        </header>
+        <dl class="layers" data-reveal>
+        <div><dt>Form</dt><dd>"Factory IoT - Downtime cost guide download" with first name, last name, email and job title.</dd></div>
+        <div><dt>Emails</dt><dd>4 automated marketing emails: 1A for Operations, 1B for Maintenance, 2 on how a one-line pilot works, 3 with a downtime assessment offer.</dd></div>
+        <div><dt>Segmentation</dt><dd>Job title keywords sort each lead into an Operations, Maintenance or Unknown persona.</dd></div>
+        <div><dt>Contact properties</dt><dd>Nurture track (Operations, Maintenance, General) and Nurture status (Active nurture, Sales ready, Long-term nurture).</dd></div>
+        <div><dt>List</dt><dd>Static list "Factory IoT - Long-term nurture" for leads that stay cold.</dd></div>
+        <div><dt>Workflow</dt><dd>"Factory IoT - Demand gen: persona nurture, sales handoff and recycle": 27 steps, 3 branch points, published.</dd></div>
+        <div><dt>Compliance</dt><dd>Email footer with a business address, plus unsubscribe and manage-preferences links in every email.</dd></div>
+      </dl>
+      </div>
+    </section>
+
+    <!-- ============ FLOW CHART + SIMULATOR ============ -->
+    <section class="case-sec" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>03</span> Flow chart</p>
+          <h2 class="case-h2" id="flow-title">The flow.</h2>
+          <p>Follow one lead through the nurture. Type a job title, pick a response, and the path on the chart lights up.</p>
+        </header>
+        <div class="lab">
+      <form class="calc" data-calc="nurture" aria-labelledby="sim-title">
+          <h3 class="calc-title" id="sim-title">Nurture simulator</h3>
+          <p class="calc-help">The persona comes from keywords in the job title. The starting values match the live test lead.</p>
+          <label class="field" style="margin-top:16px"><span>Job title on the form</span><input type="text" name="jobtitle" value="Plant Operations Manager" maxlength="80" autocomplete="off" spellcheck="false" /></label>
+          <div class="quick" role="group" aria-label="Example job titles">
+            <button type="button" data-title="Plant Operations Manager">Plant Operations Manager</button>
+            <button type="button" data-title="Reliability Engineer">Reliability Engineer</button>
+            <button type="button" data-title="Maintenance Supervisor">Maintenance Supervisor</button>
+            <button type="button" data-title="Procurement Lead">Procurement Lead</button>
+          </div>
+          <fieldset>
+            <legend>How the lead responds</legend>
+            <div class="seg seg-stack">
+            <label><input type="radio" name="engage" value="early" checked /><span>Clicks an email by day 7</span></label>
+            <label><input type="radio" name="engage" value="late" /><span>Clicks only after Email 3</span></label>
+            <label><input type="radio" name="engage" value="never" /><span>Never clicks</span></label>
+          </div>
+          </fieldset>
+          <div class="outs outs-2" aria-live="polite">
+            <div class="out is-text"><b data-out="persona">Operations and plant leaders</b><span>Persona</span></div>
+            <div class="out is-text is-key"><b data-out="ends">MQL on day 7</b><span>Where the lead ends up</span></div>
+          </div>
+          <ol class="steps-out" data-out="steps" aria-live="polite"></ol>
+        </form>
+      <figure class="fx-figure">
+        <p class="fx-hint">Swipe sideways to see the whole chart.</p>
+        <div class="fx-wrap" tabindex="0" role="group" aria-label="Flow chart. Scroll sideways on small screens.">
+        <svg class="fx" viewBox="20 44 720 1042" role="img" aria-labelledby="fx-title fx-desc">
+          <title id="fx-title">Demand gen nurture flow</title>
+          <desc id="fx-desc">A downtime cost guide form submission starts the nurture with status Active nurture. The workflow branches on persona. Operations leads get the Operations track and Email 1A. Maintenance leads get the Maintenance track and Email 1B. Unknown personas get the General track and a Marketing Ops task to enrich the persona. All three wait 3 days, receive Email 2, and wait 4 more days. If the lead clicked an email, it is set to MQL and Sales ready, an owner is rotated in the SDR Team, and the SDR gets a call task. If not, Email 3 is sent and the workflow waits 5 days. A late click leads to a late handoff as an MQL. No click moves the lead to the long-term nurture list with a Marketing Ops review task.</desc>
+          <defs>
+            <marker id="fx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-arrow" d="M0 0L10 5L0 10z" /></marker>
+            <marker id="fx-arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fx-arrow-on" d="M0 0L10 5L0 10z" /></marker>
+          </defs>
+          <path class="fx-e has-arrow" data-edge="c1" d="M380 102V128" />
+          <path class="fx-e has-arrow" data-edge="c2" d="M380 172V194" />
+          <path class="fx-e has-arrow" data-edge="c3o" d="M290 230H140V298" />
+          <path class="fx-e has-arrow" data-edge="c3m" d="M380 266V298" />
+          <path class="fx-e has-arrow" data-edge="c3u" d="M470 230H620V298" />
+          <path class="fx-e has-arrow" data-edge="c4o" d="M140 342V368" />
+          <path class="fx-e has-arrow" data-edge="c4m" d="M380 342V368" />
+          <path class="fx-e has-arrow" data-edge="c4u" d="M620 342V368" />
+          <path class="fx-e" data-edge="cmo" d="M140 412V436H380" />
+          <path class="fx-e" data-edge="cmm" d="M380 412V436" />
+          <path class="fx-e" data-edge="cmu" d="M620 412V436H380" />
+          <path class="fx-e has-arrow" data-edge="c5" d="M380 436V458" />
+          <path class="fx-e has-arrow" data-edge="c6" d="M380 502V528" />
+          <path class="fx-e has-arrow" data-edge="c7" d="M380 572V598" />
+          <path class="fx-e has-arrow" data-edge="c8" d="M380 642V674" />
+          <path class="fx-e has-arrow" data-edge="c9y" d="M290 710H200V778" />
+          <path class="fx-e has-arrow" data-edge="c9n" d="M470 710H560V778" />
+          <path class="fx-e has-arrow" data-edge="c10" d="M200 822V848" />
+          <path class="fx-e has-arrow" data-edge="c11" d="M200 892V918" />
+          <path class="fx-e has-arrow" data-edge="c12" d="M560 822V848" />
+          <path class="fx-e has-arrow" data-edge="c13" d="M560 892V924" />
+          <path class="fx-e has-arrow" data-edge="c14n" d="M560 996V1028" />
+          <path class="fx-e has-arrow" data-edge="c14y" d="M470 960H400V1050H336" />
+          <g class="fx-n is-start" data-node="trigger"><rect x="210" y="58" width="340" height="44" rx="22" /><text x="380" y="85" text-anchor="middle">Trigger: downtime cost guide form submitted</text></g>
+          <g class="fx-n" data-node="start"><rect x="210" y="128" width="340" height="44" rx="8" /><text x="380" y="155" text-anchor="middle">Start nurture: Active nurture</text></g>
+          <g class="fx-n is-dec" data-node="persona"><polygon points="290,230 380,194 470,230 380,266" /><text x="380" y="235" text-anchor="middle">Persona?</text></g>
+          <g class="fx-n" data-node="o1"><rect x="30" y="298" width="220" height="44" rx="8" /><text x="140" y="325" text-anchor="middle">Track: Operations</text></g>
+          <g class="fx-n" data-node="o2"><rect x="30" y="368" width="220" height="44" rx="8" /><text x="140" y="395" text-anchor="middle">Email 1A: cost of downtime</text></g>
+          <g class="fx-n" data-node="m1"><rect x="270" y="298" width="220" height="44" rx="8" /><text x="380" y="325" text-anchor="middle">Track: Maintenance</text></g>
+          <g class="fx-n" data-node="m2"><rect x="270" y="368" width="220" height="44" rx="8" /><text x="380" y="395" text-anchor="middle">Email 1B: warning signals</text></g>
+          <g class="fx-n" data-node="u1"><rect x="510" y="298" width="220" height="44" rx="8" /><text x="620" y="325" text-anchor="middle">Track: General</text></g>
+          <g class="fx-n" data-node="u2"><rect x="510" y="368" width="220" height="44" rx="8" /><text x="620" y="395" text-anchor="middle">Ops task: enrich persona</text></g>
+          <g class="fx-n" data-node="w3"><rect x="260" y="458" width="240" height="44" rx="8" /><text x="380" y="485" text-anchor="middle">Nurture wait: 3 days</text></g>
+          <g class="fx-n" data-node="e2"><rect x="230" y="528" width="300" height="44" rx="8" /><text x="380" y="555" text-anchor="middle">Email 2: how a one-line pilot works</text></g>
+          <g class="fx-n" data-node="w4"><rect x="260" y="598" width="240" height="44" rx="8" /><text x="380" y="625" text-anchor="middle">Nurture wait: 4 days</text></g>
+          <g class="fx-n is-dec" data-node="clicked"><polygon points="290,710 380,674 470,710 380,746" /><text x="380" y="715" text-anchor="middle">Clicked an email?</text></g>
+          <g class="fx-n" data-node="s1"><rect x="68" y="778" width="264" height="44" rx="8" /><text x="200" y="805" text-anchor="middle">Set MQL, mark Sales ready</text></g>
+          <g class="fx-n" data-node="s2"><rect x="68" y="848" width="264" height="44" rx="8" /><text x="200" y="875" text-anchor="middle">Rotate owner in SDR Team</text></g>
+          <g class="fx-n is-key" data-node="s3"><rect x="68" y="918" width="264" height="44" rx="22" /><text x="200" y="945" text-anchor="middle">SDR call task, email owner</text></g>
+          <g class="fx-n" data-node="l1"><rect x="424" y="778" width="272" height="44" rx="8" /><text x="560" y="805" text-anchor="middle">Email 3: downtime assessment offer</text></g>
+          <g class="fx-n" data-node="l2"><rect x="428" y="848" width="264" height="44" rx="8" /><text x="560" y="875" text-anchor="middle">Final wait: 5 days</text></g>
+          <g class="fx-n is-dec" data-node="clickednow"><polygon points="470,960 560,924 650,960 560,996" /><text x="560" y="965" text-anchor="middle">Clicked now?</text></g>
+          <g class="fx-n is-end" data-node="cold"><rect x="401" y="1028" width="318" height="44" rx="22" /><text x="560" y="1055" text-anchor="middle">Long-term nurture list, Ops review task</text></g>
+          <g class="fx-n is-end" data-node="late"><rect x="64" y="1028" width="272" height="44" rx="22" /><text x="200" y="1055" text-anchor="middle">Late handoff: MQL, SDR owner, task</text></g>
+          <text class="fx-lab" data-label="lab-ops" x="215" y="220" text-anchor="middle">Operations</text>
+          <text class="fx-lab" data-label="lab-maint" x="390" y="288" text-anchor="start">Maintenance</text>
+          <text class="fx-lab" data-label="lab-unknown" x="545" y="220" text-anchor="middle">Unknown</text>
+          <text class="fx-lab" data-label="lab-click-yes" x="245" y="700" text-anchor="middle">yes</text>
+          <text class="fx-lab" data-label="lab-click-no" x="515" y="700" text-anchor="middle">no</text>
+          <text class="fx-lab" data-label="lab-late-no" x="570" y="1016" text-anchor="start">no</text>
+          <text class="fx-lab" data-label="lab-late-yes" x="435" y="950" text-anchor="middle">yes</text>
+        </svg>
+        </div>
+        <ul class="fx-key" aria-label="How to read the chart">
+          <li><i class="k-start" aria-hidden="true"></i>Start or end</li>
+          <li><i aria-hidden="true"></i>Automated step</li>
+          <li><i class="k-dec" aria-hidden="true"></i>Decision</li>
+          <li><i class="k-on" aria-hidden="true"></i>Path picked in the simulator</li>
+        </ul>
+        <figcaption class="fx-caption">Only a lead that clicks an email reaches sales. Everyone else keeps receiving emails or moves to the long-term nurture list.</figcaption>
+      </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="case-sec" id="estimate" aria-labelledby="estimate-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>04</span> Calculator</p>
+          <h2 class="case-h2" id="estimate-title">Nurture funnel.</h2>
+          <p>Enter your own download volume and click rates to see where leads would end up in a month.</p>
+        </header>
+      <form class="calc" data-calc="nurture-funnel" aria-labelledby="funnel-title">
+        <div class="calc-grid">
+          <div>
+            <h3 class="calc-title" id="funnel-title">Your assumptions</h3>
+            <div class="fields">
+              <label class="field"><span>Guide downloads per month</span><input type="number" name="downloads" min="0" max="100000" step="10" value="200" inputmode="numeric" /></label>
+              <label class="field"><span>Job titles that match no persona</span><span class="range"><input type="range" name="unknown" min="0" max="100" step="5" value="20" /><output data-for="unknown">20%</output></span></label>
+              <label class="field"><span>Click an email by day 7</span><span class="range"><input type="range" name="early" min="0" max="100" step="1" value="10" /><output data-for="early">10%</output></span></label>
+              <label class="field"><span>Of the rest, click after Email 3</span><span class="range"><input type="range" name="late" min="0" max="100" step="1" value="5" /><output data-for="late">5%</output></span></label>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <h3 class="calc-title">Where leads end up each month</h3>
+            <div class="funnel-bar" role="img" aria-label="Share of leads by outcome" data-funnel-bar><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+            <ul class="funnel-legend">
+              <li><span class="sw s1" aria-hidden="true"></span>MQL on day 7: <b data-out="early">20</b></li>
+              <li><span class="sw s2" aria-hidden="true"></span>MQL on day 12: <b data-out="late">9</b></li>
+              <li><span class="sw s3" aria-hidden="true"></span>Long-term nurture: <b data-out="cold">171</b></li>
+            </ul>
+            <div class="outs outs-4">
+              <div class="out is-key"><b data-out="mqls">29</b><span>MQLs handed to an SDR</span></div>
+              <div class="out"><b data-out="sdr-tasks">29</b><span>SDR call tasks</span></div>
+              <div class="out"><b data-out="ops-tasks">211</b><span>Marketing Ops tasks to enrich or review</span></div>
+              <div class="out"><b data-out="emails">540</b><span>nurture emails sent</span></div>
+            </div>
+            <p class="calc-note">An estimate from your inputs, using the workflow's rules. Leads with an unknown persona skip the first email and get Email 2 with everyone else.</p>
+          </div>
+        </div>
+      </form>
+      </div>
+    </section>
+
+    <!-- ============ SETUP ============ -->
+    <section class="case-sec" id="setup" aria-labelledby="setup-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>05</span> Setup</p>
+          <h2 class="case-h2" id="setup-title">How it's set up.</h2>
+          <p>The trigger: the form "Factory IoT - Downtime cost guide download" is submitted. Records can run through the workflow more than once.</p>
+        </header>
+      <details class="fold" open>
+        <summary>Persona rules<small>Step 2</small></summary>
+        <div class="fold-body">
+          <div class="table-wrap"><table class="dtable">
+            <thead><tr><th scope="col">Persona</th><th scope="col">Job title contains</th><th scope="col">Nurture track</th><th scope="col">First touch</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Operations and plant leaders</th><td>Plant, Operations, Production or Chief Operating</td><td>Operations</td><td>Email 1A</td></tr>
+              <tr><th scope="row">Maintenance and reliability</th><td>Maintenance, Reliability or Engineering</td><td>Maintenance</td><td>Email 1B</td></tr>
+              <tr><th scope="row">Unknown persona</th><td>Anything else</td><td>General</td><td>Marketing Ops task: enrich persona</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>Emails<small>4 emails</small></summary>
+        <div class="fold-body">
+          <div class="table-wrap"><table class="dtable">
+            <thead><tr><th scope="col">Email</th><th scope="col">Subject line</th><th scope="col">Sent at</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1A - Operations: cost of downtime</th><td>What does one hour of unplanned downtime cost your plant?</td><td>Step 4</td></tr>
+              <tr><th scope="row">1B - Maintenance: early-warning signals</th><td>Which of your machines will stop next?</td><td>Step 6</td></tr>
+              <tr><th scope="row">2 - How a one-line pilot works</th><td>How a 30-day pilot on one production line works</td><td>Step 10</td></tr>
+              <tr><th scope="row">3 - Downtime assessment offer</th><td>Want a downtime assessment for one of your lines?</td><td>Step 18</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>Workflow steps<small>27 steps</small></summary>
+        <div class="fold-body">
+          <div class="table-wrap"><table class="dtable">
+            <thead><tr><th scope="col">ID</th><th scope="col">Step</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="nowrap">1 to 2</th><td>Start nurture: Active nurture. Segment by persona.</td></tr>
+              <tr><th scope="row" class="nowrap">3 to 8</th><td>Set the nurture track and send Email 1A or 1B. Unknown personas get a Marketing Ops task instead.</td></tr>
+              <tr><th scope="row" class="nowrap">9 to 12</th><td>Nurture wait: 3 days. Email 2. Nurture wait: 4 days. "Engaged with nurture?" checks for at least 1 marketing email click.</td></tr>
+              <tr><th scope="row" class="nowrap">13 to 17</th><td>Engaged: set lifecycle stage to MQL, mark Sales ready, rotate owner in SDR Team, SDR task: call engaged lead, email owner.</td></tr>
+              <tr><th scope="row" class="nowrap">18 to 20</th><td>Not engaged yet: Email 3. Final wait: 5 days. "Engaged after final email?"</td></tr>
+              <tr><th scope="row" class="nowrap">21 to 24</th><td>Engaged late: set lifecycle stage to MQL, mark Sales ready, rotate owner in SDR Team, SDR task: call late-engaged lead.</td></tr>
+              <tr><th scope="row" class="nowrap">25 to 27</th><td>Still cold: mark Long-term nurture, add to the long-term nurture list, Marketing Ops task: review cold lead.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+        <h3 class="shots-title" data-reveal>Setup screenshots</h3>
+        <p class="shots-note">From the HubSpot portal. Select an image to see it full size.</p>
+        <ul class="shots">
+          <li><button type="button" class="shot" data-lightbox-open="nurture-01" aria-label="View full size: Four published Factory IoT nurture emails in HubSpot"><img src="../assets/img/proof/nurture/01-nurture-emails-thumb.webp" alt="Four published Factory IoT nurture emails in HubSpot" width="640" height="485" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">The four published nurture emails with their delivery counts.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-02" aria-label="View full size: HubSpot workflow canvas, top half, from the form trigger to the three persona branches"><img src="../assets/img/proof/nurture/02-workflow-canvas-top-thumb.webp" alt="HubSpot workflow canvas, top half, from the form trigger to the three persona branches" width="640" height="563" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Workflow canvas, top half.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-03" aria-label="View full size: HubSpot workflow canvas, bottom half, with the engaged, late and still cold branches"><img src="../assets/img/proof/nurture/03-workflow-canvas-bottom-thumb.webp" alt="HubSpot workflow canvas, bottom half, with the engaged, late and still cold branches" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Workflow canvas, bottom half.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LIVE TEST ============ -->
+    <section class="case-sec" id="test" aria-labelledby="test-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>06</span> Live test</p>
+          <h2 class="case-h2" id="test-title">Live test.</h2>
+          <p>The nurture ran twice on real form submissions on December 12, 2026. The second run finished Done in 4 minutes with 0 errors.</p>
+        </header>
+        <div class="test-grid">
+          <article class="card card-key" data-reveal>
+            <h3>What happened</h3>
+            <p>Test lead: job title Plant Operations Manager, which matches the Operations persona.</p>
+            <p class="run-title">Run 1, 4:11 PM EST: full email sequence, late handoff</p>
+            <ol class="runlog">
+            <li><span class="when">4:11 PM</span><p>Form submitted. Operations branch taken, nurture track set, Email 1A sent.</p></li>
+            <li><span class="when">4:13 PM</span><p>Email 2 sent.</p></li>
+            <li><span class="when">4:15 PM</span><p>No click yet, so the "Not engaged yet" branch ran and Email 3 was sent.</p></li>
+            <li><span class="when">4:16 PM</span><p>The button in Email 2 was clicked from the inbox.</p></li>
+            <li><span class="when">4:21 PM</span><p>"Engaged late: hand to sales" branch: lifecycle stage set to MQL, nurture status set to Sales ready, SDR call task created.</p></li>
+          </ol>
+            <p>Run 1 finished Done with 1 notice: the SDR rotation assigned nobody because the lead already had an owner. Both SDR rotation steps were then set to overwrite an existing owner.</p>
+            <p class="run-title">Run 2, 4:26 PM EST: clean run, early handoff</p>
+            <ol class="runlog">
+            <li><span class="when">4:26 PM</span><p>Form submitted again. Operations branch taken, Email 1A sent.</p></li>
+            <li><span class="when">4:28 PM</span><p>Email 2 sent.</p></li>
+            <li><span class="when">4:30 PM</span><p>"Engaged: clicked an email" branch: lifecycle stage set to MQL, nurture status set to Sales ready, owner rotated in SDR Team, SDR call task created, owner emailed "Nurture lead is sales-ready".</p></li>
+          </ol>
+          </article>
+          <article class="card" data-reveal>
+            <h3>Test conditions</h3>
+            <ul class="notes">
+            <li>The waits were set to 2, 2 and 6 minutes for the tests and then restored to 3, 4 and 5 days.</li>
+            <li>HubSpot reports all three nurture emails as delivered. Gmail filed them under Spam.</li>
+            <li>Not run live: the Maintenance and Unknown persona branches, and the "Still cold" branch.</li>
+          </ul>
+          </article>
+        </div>
+        <h3 class="shots-title" data-reveal>Live proof</h3>
+        <p class="shots-note">Original screenshots from the test runs. The test email address and the street address in the email footer are covered, and the Gmail captures are cropped to the emails.</p>
+        <ul class="shots">
+          <li><button type="button" class="shot" data-lightbox-open="nurture-04" aria-label="View full size: Downtime cost guide form filled as the test lead"><img src="../assets/img/proof/nurture/04-form-test-lead-thumb.webp" alt="Downtime cost guide form filled as the test lead" width="640" height="418" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Form filled as the test lead. The email address is covered.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-05" aria-label="View full size: Run 2 log, top, showing Done and 0 errors"><img src="../assets/img/proof/nurture/05-run-2-log-top-thumb.webp" alt="Run 2 log, top, showing Done and 0 errors" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 2 log, top: Done, 0 errors.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-06" aria-label="View full size: Run 2 log, middle, with Email 2, the wait and the engaged branch"><img src="../assets/img/proof/nurture/06-run-2-log-middle-thumb.webp" alt="Run 2 log, middle, with Email 2, the wait and the engaged branch" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 2 log, middle: Email 2, wait and the "Engaged: clicked an email" branch.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-07" aria-label="View full size: Run 2 log, bottom, with MQL, SDR owner, SDR task and owner alert"><img src="../assets/img/proof/nurture/07-run-2-log-bottom-thumb.webp" alt="Run 2 log, bottom, with MQL, SDR owner, SDR task and owner alert" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 2 log, bottom: MQL, SDR owner, SDR task and owner alert.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-08" aria-label="View full size: Full nurture workflow with green checks beside the run log"><img src="../assets/img/proof/nurture/08-run-2-green-checks-thumb.webp" alt="Full nurture workflow with green checks beside the run log" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 2: full workflow with green checks next to the run log.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-09" aria-label="View full size: Run 1 log showing three nurture emails sent"><img src="../assets/img/proof/nurture/09-run-1-emails-sent-thumb.webp" alt="Run 1 log showing three nurture emails sent" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 1 log: all three nurture emails sent.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-10" aria-label="View full size: Run 1 log showing the late handoff and the owner rotation notice"><img src="../assets/img/proof/nurture/10-run-1-late-handoff-thumb.webp" alt="Run 1 log showing the late handoff and the owner rotation notice" width="640" height="504" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Run 1 log: late-engaged handoff, with the 1 notice.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-11" aria-label="View full size: Three Factory IoT demo nurture emails listed in Gmail"><img src="../assets/img/proof/nurture/11-nurture-emails-inbox-thumb.webp" alt="Three Factory IoT demo nurture emails listed in Gmail" width="640" height="207" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">The three nurture emails in Gmail (Spam folder).</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-12" aria-label="View full size: Nurture email 2 opened in Gmail, with the pilot plan button and the unsubscribe footer"><img src="../assets/img/proof/nurture/12-nurture-email-2-opened-thumb.webp" alt="Nurture email 2 opened in Gmail, with the pilot plan button and the unsubscribe footer" width="640" height="629" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">Nurture email 2 opened, with its button and footer. The street address is covered.</p></li>
+          <li><button type="button" class="shot" data-lightbox-open="nurture-13" aria-label="View full size: Gmail list of HubSpot alert emails, including Nurture lead is sales-ready"><img src="../assets/img/proof/nurture/13-sales-ready-alert-inbox-thumb.webp" alt="Gmail list of HubSpot alert emails, including Nurture lead is sales-ready" width="640" height="310" loading="lazy" decoding="async" /><span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="shot-cap">"Nurture lead is sales-ready" owner alert in Gmail at 4:30 PM.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS USED ============ -->
+    <section class="case-sec" id="skills-used" aria-labelledby="skills-used-title">
+      <div class="container">
+        <header class="case-head" data-reveal>
+          <p class="kicker"><span>07</span> Skills</p>
+          <h2 class="case-h2" id="skills-used-title">Skills used.</h2>
+        </header>
+        <ul class="skill-grid">
+        <li data-reveal><b>HubSpot Marketing Hub</b><span>Form, 4 automated marketing emails with a first-name token, a compliant footer, and a static list.</span></li>
+        <li data-reveal><b>HubSpot workflows</b><span>Form trigger, persona segmentation by job title, engagement branching on email clicks, delays, and repeat runs.</span></li>
+        <li data-reveal><b>Email nurture design</b><span>Role-specific first touch, a 3-email sequence, and a clear offer in the last email.</span></li>
+        <li data-reveal><b>Marketing-to-sales handoff</b><span>MQL criteria based on engagement, SDR round-robin, a call task and owner alert at handoff, and long-term nurture for cold leads.</span></li>
+        <li data-reveal><b>CRM data model</b><span>Nurture track and nurture status properties, so each stage can be reported on.</span></li>
+        <li data-reveal><b>Testing and QA</b><span>Two live runs on real form submissions, delivery checked in the inbox, and a rotation issue found and fixed.</span></li>
+      </ul>
+      </div>
+    </section>
+
+    <!-- ============ NEXT STEP ============ -->
+    <section class="case-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="case-cta-card" data-reveal>
+          <h2 class="case-h2" id="cta-title">Need a nurture like this?</h2>
+          <p>I can build persona-based nurture and a clean sales handoff in your HubSpot, so sales only gets leads who have engaged.</p>
+          <div class="case-cta-actions">
+            <a class="btn btn-primary" href="../index.html#contact" data-magnetic>Let's talk</a>
+            <a class="btn btn-ghost" href="../index.html#work">More projects</a>
+          </div>
+        </div>
+        <nav class="pager" aria-label="More projects">
+          <a href="signal-based-outbound.html"><small>← Previous</small><b>Signal-based outbound and deal handoff</b></a>
+          <a href="../index.html#work"><small>Next →</small><b>All projects</b></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-01" aria-label="Four published Factory IoT nurture emails in HubSpot" style="width:min(96vw, 1101px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/01-nurture-emails.webp" alt="Four published Factory IoT nurture emails in HubSpot" width="1101" height="834" />
+    </div>
+    <p class="lightbox-hint">The four published nurture emails with their delivery counts.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-02" aria-label="HubSpot workflow canvas, top half, from the form trigger to the three persona branches" style="width:min(96vw, 1176px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/02-workflow-canvas-top.webp" alt="HubSpot workflow canvas, top half, from the form trigger to the three persona branches" width="1176" height="1035" />
+    </div>
+    <p class="lightbox-hint">Workflow canvas, top half.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-03" aria-label="HubSpot workflow canvas, bottom half, with the engaged, late and still cold branches" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/03-workflow-canvas-bottom.webp" alt="HubSpot workflow canvas, bottom half, with the engaged, late and still cold branches" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Workflow canvas, bottom half.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-04" aria-label="Downtime cost guide form filled as the test lead" style="width:min(96vw, 858px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/04-form-test-lead.webp" alt="Downtime cost guide form filled as the test lead" width="858" height="560" />
+    </div>
+    <p class="lightbox-hint">Form filled as the test lead. The email address is covered.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-05" aria-label="Run 2 log, top, showing Done and 0 errors" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/05-run-2-log-top.webp" alt="Run 2 log, top, showing Done and 0 errors" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 2 log, top: Done, 0 errors.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-06" aria-label="Run 2 log, middle, with Email 2, the wait and the engaged branch" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/06-run-2-log-middle.webp" alt="Run 2 log, middle, with Email 2, the wait and the engaged branch" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 2 log, middle: Email 2, wait and the "Engaged: clicked an email" branch.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-07" aria-label="Run 2 log, bottom, with MQL, SDR owner, SDR task and owner alert" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/07-run-2-log-bottom.webp" alt="Run 2 log, bottom, with MQL, SDR owner, SDR task and owner alert" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 2 log, bottom: MQL, SDR owner, SDR task and owner alert.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-08" aria-label="Full nurture workflow with green checks beside the run log" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/08-run-2-green-checks.webp" alt="Full nurture workflow with green checks beside the run log" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 2: full workflow with green checks next to the run log.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-09" aria-label="Run 1 log showing three nurture emails sent" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/09-run-1-emails-sent.webp" alt="Run 1 log showing three nurture emails sent" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 1 log: all three nurture emails sent.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-10" aria-label="Run 1 log showing the late handoff and the owner rotation notice" style="width:min(96vw, 1058px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/10-run-1-late-handoff.webp" alt="Run 1 log showing the late handoff and the owner rotation notice" width="1058" height="834" />
+    </div>
+    <p class="lightbox-hint">Run 1 log: late-engaged handoff, with the 1 notice.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-11" aria-label="Three Factory IoT demo nurture emails listed in Gmail" style="width:min(96vw, 718px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/11-nurture-emails-inbox.webp" alt="Three Factory IoT demo nurture emails listed in Gmail" width="718" height="232" />
+    </div>
+    <p class="lightbox-hint">The three nurture emails in Gmail (Spam folder).</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-12" aria-label="Nurture email 2 opened in Gmail, with the pilot plan button and the unsubscribe footer" style="width:min(96vw, 718px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/12-nurture-email-2-opened.webp" alt="Nurture email 2 opened in Gmail, with the pilot plan button and the unsubscribe footer" width="718" height="706" />
+    </div>
+    <p class="lightbox-hint">Nurture email 2 opened, with its button and footer. The street address is covered.</p>
+  </dialog>
+  <dialog class="lightbox lightbox-shot" id="lightbox-nurture-13" aria-label="Gmail list of HubSpot alert emails, including Nurture lead is sales-ready" style="width:min(96vw, 718px)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img data-src="../assets/img/proof/nurture/13-sales-ready-alert-inbox.webp" alt="Gmail list of HubSpot alert emails, including Nurture lead is sales-ready" width="718" height="348" />
+    </div>
+    <p class="lightbox-hint">"Nurture lead is sales-ready" owner alert in Gmail at 4:30 PM.</p>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Bhoomika Patel · AI Automation Engineer · GTM &amp; Data Analytics</p>
+      <a href="#main" class="to-top">Back to top ↑</a>
+      <p class="footer-note">Logos belong to their owners and are shown only to identify the tools I use.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>

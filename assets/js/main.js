@@ -325,10 +325,14 @@
     var gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-    // Hero entrance
+    var hasHero = !!$('.hero');
+
+    // Hero entrance (home page only)
+    if (hasHero) {
     gsap.from('.hero-title .word', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, delay: 0.1 });
     gsap.from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.45 });
     gsap.from('.hero-chips .chip', { scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.12, delay: 0.9, clearProps: 'transform' });
+    }
 
     if (!window.ScrollTrigger) return;
 
@@ -341,7 +345,7 @@
     });
 
     // Hero copy drifts up as you scroll away
-    gsap.to('.hero-copy', {
+    if (hasHero) gsap.to('.hero-copy', {
       yPercent: -18, opacity: 0.2, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
