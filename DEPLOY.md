@@ -51,11 +51,12 @@ In **Account A → Websites → your site → Security → SSL**, install the fr
 
 ## Step 5: Upload `.htaccess` (only after SSL shows "Active")
 
-Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https://www.bhoomikapatel.com` and adds caching. If you upload it before SSL is active, the site won't load.
+Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https://www.bhoomikapatel.com`, adds caching, and blocks public access to `.md` files, `.gitignore` and the `.git` folder. If you upload it before SSL is active, the site won't load.
 
 ## Step 6: Check it's working
 
 - `https://www.bhoomikapatel.com` loads with a padlock.
+- `https://www.bhoomikapatel.com/README.md` and `https://www.bhoomikapatel.com/.git/HEAD` are refused ("Forbidden" or "Not Found").
 - `http://bhoomikapatel.com` redirects to `https://www.bhoomikapatel.com`.
 - The filters on the Power BI dashboard page change the numbers.
 - `https://www.bhoomikapatel.com/mql-routing/` opens the MQL routing project page.

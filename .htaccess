@@ -9,9 +9,9 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Keep project notes (.md) and .gitignore private: answer 403 Forbidden
+  # Keep project notes (.md), .gitignore and the .git folder private: answer 403 Forbidden
   RewriteRule \.md$ - [F,NC,L]
-  RewriteRule (^|/)\.gitignore$ - [F,L]
+  RewriteRule (^|/)\.git - [F,L]
 
   # Force HTTPS
   RewriteCond %{HTTPS} off
@@ -22,7 +22,10 @@ DirectoryIndex index.html
   RewriteRule ^ https://www.bhoomikapatel.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# The same block for servers without mod_rewrite
+# The same blocks for servers without mod_rewrite
+<IfModule mod_alias.c>
+  RedirectMatch 404 /\.git
+</IfModule>
 <FilesMatch "(\.md|^\.gitignore)$">
   <IfModule mod_authz_core.c>
     Require all denied
