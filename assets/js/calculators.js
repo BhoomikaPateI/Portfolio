@@ -169,7 +169,7 @@
         setOut(gtm, 'owner', 'AE (round robin)');
       } else {
         nodes.push('t2a', 't2b'); edges.push('g3b', 'g4b', 'g6b', 'g7'); labels.push('lab-t2');
-        steps.push('Tier 2, scaled play: the owner is rotated within the SDR Team.');
+        steps.push('Tier 2, one-to-many play: the owner is rotated within the SDR Team.');
         steps.push('Day 0: the SDR gets a task to call and email.');
         setOut(gtm, 'owner', 'SDR Team (rotation)');
       }
