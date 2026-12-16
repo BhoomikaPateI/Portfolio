@@ -1,75 +1,140 @@
 /* =========================================================
-   Bhoomika Patel — Portfolio interactions
+   Bhoomika Patel — site interactions. No libraries.
    ========================================================= */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
-  /* ---------- Header state ---------- */
-  var header = $('[data-header]');
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  /* ---------- Nav: a row when the links fit, a menu sheet when they don't ----------
+     window.navFit is defined by the small inline script after the header, so the
+     first measurement happens before the page paints. */
+  var header = $('.globalnav');
+  if (header && window.navFit) {
+    var list = $('.globalnav-list', header);
+    var menuBtn = $('.globalnav-menu-btn', header);
+    var hasPopover = Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
+    var lastWidth = 0;
 
-  /* ---------- Mobile menu ---------- */
-  var menuBtn = $('[data-menu-btn]');
-  var nav = $('#site-nav');
-  function setMenu(open) {
-    nav.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
-  $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
-  });
+    var isOpen = function () {
+      return hasPopover ? list.hasAttribute('popover') && list.matches(':popover-open') : list.classList.contains('is-open');
+    };
+    var closeMenu = function () {
+      if (!isOpen()) return;
+      if (hasPopover) list.hidePopover();
+      else { list.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    };
+    var syncNav = function () {
+      var wasWide = header.classList.contains('is-wide');
+      var width = header.clientWidth;
+      // While collapsed, only measure again once the bar has grown.
+      if (!wasWide && lastWidth && width <= lastWidth) return;
+      lastWidth = width;
+      var wasOpen = isOpen();
+      if (wasOpen) closeMenu();
+      var wide = window.navFit();
+      if (wide) list.removeAttribute('popover');
+      else {
+        list.setAttribute('popover', 'auto');
+        if (wasOpen && hasPopover) list.showPopover();
+      }
+    };
 
-  /* ---------- Active nav link ---------- */
-  var navLinks = $$('[data-nav]');
-  if ('IntersectionObserver' in window) {
-    var sectionObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var id = entry.target.id;
-        if (!entry.isIntersecting) {
-          var link = $('[data-nav][href="#' + id + '"]');
-          if (link) link.removeAttribute('aria-current');
-          return;
-        }
-        navLinks.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
+    if (!hasPopover) {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.addEventListener('click', function () {
+        var open = !list.classList.contains('is-open');
+        list.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'leadership', 'journey', 'skills', 'about', 'contact'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) sectionObs.observe(el);
-    });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) { closeMenu(); menuBtn.focus(); }
+      });
+    }
+    list.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+
+    syncNav();
+    if ('ResizeObserver' in window) {
+      var navObserver = new ResizeObserver(syncNav);
+      navObserver.observe(header);
+      navObserver.observe(list);
+    } else {
+      window.addEventListener('resize', syncNav);
+    }
+
+    /* Mark the section in view in the nav */
+    if (hasIO) {
+      var links = $$('a[href^="#"]', list);
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var link = $('a[href="#' + entry.target.id + '"]', list);
+          if (!link) return;
+          if (entry.isIntersecting) {
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(function (a) {
+        var target = document.getElementById(a.getAttribute('href').slice(1));
+        if (target) spy.observe(target);
+      });
+    }
+  }
+
+  /* ---------- Fade up on scroll, once per element ---------- */
+  var reveals = $$('[data-reveal]');
+  if (hasIO && !reduceMotion) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- Helpers ---------- */
+  function onceInView(el, cb, threshold) {
+    if (!hasIO) { cb(); return; }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { cb(); obs.disconnect(); }
+      });
+    }, { threshold: threshold === undefined ? 0.35 : threshold });
+    obs.observe(el);
+  }
+
+  function animateNumber(el, from, to, duration) {
+    if (reduceMotion || !duration) { el.textContent = String(to); return; }
+    var start = performance.now();
+    function frame(now) {
+      var p = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- Footer year ---------- */
   var yearEl = $('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- Toast + copy email ---------- */
+  /* ---------- Toast and copy email ---------- */
   var toast = $('[data-toast]');
   var toastTimer;
   function showToast(msg) {
+    if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('is-show');
     clearTimeout(toastTimer);
@@ -80,7 +145,7 @@
       var text = btn.getAttribute('data-copy');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
-          function () { showToast('Email copied to clipboard'); },
+          function () { showToast('Email copied'); },
           function () { showToast(text); }
         );
       } else {
@@ -97,43 +162,13 @@
       var img = $('img[data-src]', dlg);
       if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
       if (typeof dlg.showModal === 'function') dlg.showModal();
-      else window.open(img.getAttribute('data-src'), '_blank', 'noopener');
+      else if (img) window.open(img.getAttribute('data-src'), '_blank', 'noopener');
     });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     $$('[data-lightbox-close]', dlg).forEach(function (c) {
       c.addEventListener('click', function () { dlg.close(); });
     });
   });
-
-  /* ---------- Helpers ---------- */
-  function onceInView(el, cb, opts) {
-    if (!('IntersectionObserver' in window)) { cb(); return; }
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { cb(); obs.disconnect(); }
-      });
-    }, opts || { threshold: 0.35 });
-    obs.observe(el);
-  }
-
-  function watchInView(el, onIn, onOut) {
-    if (!('IntersectionObserver' in window)) { onIn(); return; }
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.isIntersecting ? onIn() : onOut(); });
-    }, { threshold: 0.25 }).observe(el);
-  }
-
-  function animateNumber(el, from, to, duration) {
-    if (reduceMotion || duration === 0) { el.textContent = String(to); return; }
-    var start = performance.now();
-    function frame(now) {
-      var p = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(from + (to - from) * eased));
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
 
   /* ---------- Score simulator (TNSC) ---------- */
   var sim = $('[data-sim]');
@@ -143,7 +178,7 @@
     var barEl = $('[data-sim-bar]', sim);
     var labelEl = $('[data-sim-label]', sim);
     var current = 75;
-    function updateSim() {
+    var updateSim = function () {
       var total = 0;
       chips.forEach(function (c) {
         if (c.getAttribute('aria-pressed') === 'true') total += Number(c.getAttribute('data-weight'));
@@ -158,7 +193,7 @@
       barEl.style.transform = 'scaleX(' + (total / 100) + ')';
       labelEl.textContent = label;
       sim.setAttribute('data-tier', tier);
-    }
+    };
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
         c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
@@ -168,54 +203,60 @@
     updateSim();
   }
 
-  /* ---------- n8n flow stepper ---------- */
+  /* ---------- n8n flow: steps light up once, with a Replay button ---------- */
   var flow = $('[data-flow]');
   if (flow) {
     var steps = $$('.flow-step', flow);
-    var idx = 0, flowTimer = null;
-    function paint() {
-      steps.forEach(function (s, i) {
-        s.classList.toggle('is-active', i === idx);
-        s.classList.toggle('is-done', i < idx);
-      });
-    }
-    function tick() { idx = (idx + 1) % (steps.length + 1); if (idx === steps.length) { steps.forEach(function (s) { s.classList.remove('is-active'); s.classList.add('is-done'); }); return; } paint(); }
-    if (reduceMotion) {
-      steps.forEach(function (s) { s.classList.add('is-done'); });
-    } else {
+    var flowTimer;
+    var finishFlow = function () {
+      steps.forEach(function (s) { s.classList.remove('is-active'); s.classList.add('is-done'); });
+    };
+    var playFlow = function () {
+      clearInterval(flowTimer);
+      if (reduceMotion) { finishFlow(); return; }
+      var i = 0;
+      var paint = function () {
+        steps.forEach(function (s, n) {
+          s.classList.toggle('is-active', n === i);
+          s.classList.toggle('is-done', n < i);
+        });
+      };
       paint();
-      watchInView(flow,
-        function () { if (!flowTimer) flowTimer = setInterval(tick, 1100); },
-        function () { clearInterval(flowTimer); flowTimer = null; }
-      );
-    }
+      flowTimer = setInterval(function () {
+        i += 1;
+        if (i >= steps.length) { clearInterval(flowTimer); finishFlow(); return; }
+        paint();
+      }, 700);
+    };
+    if (reduceMotion) finishFlow();
+    else onceInView(flow, playFlow, 0.25);
+    $$('[data-flow-replay]').forEach(function (b) { b.addEventListener('click', playFlow); });
   }
 
-  /* ---------- Clay table enrichment ---------- */
+  /* ---------- Clay table: rows fill in once, with a Replay button ----------
+     Company names are placeholders. The scores and routes mirror the demo table. */
   var clay = $('[data-clay]');
   if (clay) {
     var body = $('[data-clay-body]', clay);
     var progress = $('[data-clay-progress]', clay);
     var rows = [
-      ['Rocscience', '6', true, '80', 'ready'],
-      ['Ecom Experts', '19', false, '48', 'blocked'],
-      ['Motion', '16', true, '80', 'ready'],
-      ['SysAid', '4', true, '80', 'ready'],
-      ['Owl.co', '10', true, '80', 'review'],
-      ['Mappedin', '9', false, '75', 'blocked']
+      ['Sample company 1', '6', true, '80', 'ready'],
+      ['Sample company 2', '19', false, '48', 'blocked'],
+      ['Sample company 3', '16', true, '80', 'ready'],
+      ['Sample company 4', '4', true, '80', 'ready'],
+      ['Sample company 5', '10', true, '80', 'review'],
+      ['Sample company 6', '9', false, '75', 'blocked']
     ];
     var routeText = { ready: 'Tier A', review: 'Review', blocked: 'Blocked' };
     var routeTitle = { ready: 'Ready: Tier A', review: 'Review: weak personalization', blocked: 'Blocked: no email' };
-
-    function cellHTML(row, col) {
+    var cellHTML = function (row, col) {
       if (col === 1) return row[1];
       if (col === 2) return row[2] ? '<span class="email-ok">✓ found</span>' : '<span class="email-none">— none</span>';
       if (col === 3) return row[3];
       if (col === 4) return '<span class="route route-' + row[4] + '" title="' + routeTitle[row[4]] + '">' + routeText[row[4]] + '</span>';
       return '';
-    }
-
-    function build(filled) {
+    };
+    var build = function (filled) {
       body.innerHTML = rows.map(function (r) {
         var tds = '<td>' + r[0] + '</td>';
         for (var c = 1; c <= 4; c++) {
@@ -224,135 +265,36 @@
         return '<tr>' + tds + '</tr>';
       }).join('');
       progress.textContent = (filled ? rows.length : 0) + ' / ' + rows.length + ' enriched';
-    }
-
-    var clayTimers = [], clayRunning = false, clayLoop = null;
-    function clearClay() { clayTimers.forEach(clearTimeout); clayTimers = []; clearTimeout(clayLoop); }
-    function runClay() {
-      clearClay();
+    };
+    var clayTimers = [];
+    var playClay = function () {
+      clayTimers.forEach(clearTimeout);
+      clayTimers = [];
+      if (reduceMotion) { build(true); return; }
       build(false);
-      var trs = $$('tr', body);
       var t = 300;
-      trs.forEach(function (tr, r) {
+      $$('tr', body).forEach(function (tr, r) {
         for (var c = 1; c <= 4; c++) {
-          (function (r, c, delay) {
+          (function (c, delay) {
             clayTimers.push(setTimeout(function () {
               var td = tr.children[c];
               td.innerHTML = cellHTML(rows[r], c);
-              td.classList.remove('cell-in'); void td.offsetWidth; td.classList.add('cell-in');
+              td.classList.add('cell-in');
               if (c === 4) progress.textContent = (r + 1) + ' / ' + rows.length + ' enriched';
             }, delay));
-          })(r, c, t);
-          t += 160;
+          })(c, t);
+          t += 130;
         }
-        t += 120;
+        t += 90;
       });
-      clayLoop = setTimeout(function () { if (clayRunning) runClay(); }, t + 3500);
-    }
-
-    if (reduceMotion) {
-      build(true);
-    } else {
-      build(false);
-      watchInView(clay,
-        function () { if (!clayRunning) { clayRunning = true; runClay(); } },
-        function () { clayRunning = false; clearClay(); }
-      );
-    }
+    };
+    if (reduceMotion) build(true);
+    else { build(false); onceInView(clay, playClay, 0.25); }
+    $$('[data-clay-replay]').forEach(function (b) { b.addEventListener('click', playClay); });
   }
 
-  /* ---------- Chart panels (Instagram scorecard, Power BI) ---------- */
-  $$('[data-ig], [data-pbi]').forEach(function (el) {
+  /* ---------- Things that draw in once when seen (chart bars, the Approach line) ---------- */
+  $$('[data-pbi], [data-draw]').forEach(function (el) {
     onceInView(el, function () { el.classList.add('is-in'); });
   });
-
-  /* ---------- Pointer effects (desktop only) ---------- */
-  if (finePointer && !reduceMotion) {
-    // Spotlight on cards/panels
-    $$('[data-spot], .project-visual').forEach(function (el) {
-      var target = el.classList.contains('project-visual') ? $('.panel', el) : el;
-      el.addEventListener('pointermove', function (e) {
-        var r = target.getBoundingClientRect();
-        target.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        target.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // Subtle 3D tilt on project panels
-    $$('[data-tilt]').forEach(function (wrap) {
-      var panel = $('.panel', wrap);
-      wrap.addEventListener('pointermove', function (e) {
-        var r = wrap.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        panel.style.transform = 'rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
-      });
-      wrap.addEventListener('pointerleave', function () { panel.style.transform = ''; });
-    });
-
-    // Magnetic buttons
-    $$('[data-magnetic]').forEach(function (btn) {
-      btn.addEventListener('pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var x = e.clientX - r.left - r.width / 2;
-        var y = e.clientY - r.top - r.height / 2;
-        btn.style.transform = 'translate(' + (x * 0.15) + 'px,' + (y * 0.25) + 'px)';
-      });
-      btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
-    });
-  }
-
-  /* ---------- GSAP scroll choreography ---------- */
-  function initGsap() {
-    if (reduceMotion || !window.gsap) return;
-    var gsap = window.gsap;
-    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
-
-    var hasHero = !!$('.hero');
-
-    // Hero entrance (home page only)
-    if (hasHero) {
-    gsap.from('.hero-title .word', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, delay: 0.1 });
-    gsap.from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.45 });
-    }
-
-    if (!window.ScrollTrigger) return;
-
-    // Section reveals
-    gsap.utils.toArray('[data-reveal]').forEach(function (el) {
-      gsap.from(el, {
-        y: 48, opacity: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-      });
-    });
-
-    // Hero copy drifts up as you scroll away
-    if (hasHero) gsap.to('.hero-copy', {
-      yPercent: -18, opacity: 0.2, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-
-    // Process line draws with scroll
-    var path = $('.process-line path');
-    if (path && getComputedStyle(path.parentNode).display !== 'none') {
-      var len = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      gsap.to(path, {
-        strokeDashoffset: 0, ease: 'none',
-        scrollTrigger: { trigger: '.process', start: 'top 75%', end: 'center 45%', scrub: true }
-      });
-    }
-
-    // Project visuals: gentle parallax
-    gsap.utils.toArray('.project-visual').forEach(function (el) {
-      gsap.fromTo(el, { y: 40 }, {
-        y: -40, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    });
-  }
-
-  // GSAP scripts are deferred and load before this one; guard anyway.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGsap);
-  else initGsap();
 })();
