@@ -471,3 +471,81 @@ button.text-link { text-align: left; }
   .globalnav, .skip-link, .toast, .btn-row { display: none !important; }
   .section { padding-block: 24px; }
 }
+
+/* ---------- 12. Hero ---------- */
+/* Same stack as apple.com's hero: art, then text, then buttons. */
+:root { --pip-h: 240px; }
+@media (max-width: 1068px) { :root { --pip-h: 200px; } }
+@media (max-width: 734px) { :root { --pip-h: 160px; } }
+
+.hero {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  padding-block: 32px 64px;
+  overflow: visible;
+  background: var(--bg);
+  text-align: center;
+}
+.hero-inner { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.hero-eyebrow { margin-top: 20px; color: var(--accent); }
+.hero-headline { margin-top: 8px; }
+.hero-subhead { margin-top: 12px; max-width: 23em; }
+.hero-caption { margin-top: 20px; }
+
+/* Pip, the mascot. A link to the work, so it is reachable by keyboard. */
+.pip {
+  position: relative; display: block;
+  border-radius: var(--radius-tile);
+  -webkit-tap-highlight-color: transparent;
+}
+.pip-art { display: block; height: var(--pip-h); width: auto; aspect-ratio: 4 / 3; overflow: visible; }
+.pip-art * { transform-box: fill-box; }
+#pip-arm-l { transform-origin: 100% 50%; rotate: -22deg; }
+#pip-arm-r { transform-origin: 0% 50%; rotate: 22deg; }
+#pip-eyes, #pip-check, #pip-halo, #pip-shadow { transform-origin: 50% 50%; }
+#pip-funnel { transform-origin: 50% 100%; }
+#pip-lead, #pip-check { opacity: 0; }
+
+.pip-bubble {
+  position: absolute; left: 60%; top: 2%;
+  width: max-content; max-width: 11rem;
+  padding: 8px 14px; border-radius: 16px 16px 16px 4px;
+  background: #fff; color: var(--text);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  font-size: var(--fs-caption); line-height: 1.43; letter-spacing: -0.016em; text-align: left;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-hover) var(--ease);
+}
+.pip:hover .pip-bubble, .pip:focus-visible .pip-bubble { opacity: 1; }
+
+/* Motion is opt-in: nothing below runs for visitors who ask for reduced motion.
+   The loops only play while the script marks Pip as live (on screen, tab visible, not paused). */
+@media (prefers-reduced-motion: no-preference) {
+  #pip-float { animation: pip-float 3s ease-in-out infinite paused; }
+  #pip-shadow { animation: pip-shadow 3s ease-in-out infinite paused; }
+  #pip-halo { animation: pip-pulse 2.2s ease-out infinite paused; }
+  .pip.is-live :is(#pip-float, #pip-shadow, #pip-halo) { animation-play-state: running; }
+  .pip:hover #pip-arm-l, .pip:focus-visible #pip-arm-l { animation: pip-wave 0.5s ease-in-out 3; }
+  .pip-bubble { translate: 0 6px; transition: opacity var(--dur-hover) var(--ease), translate var(--dur-hover) var(--ease); }
+  .pip:hover .pip-bubble, .pip:focus-visible .pip-bubble { translate: 0 0; }
+}
+@keyframes pip-float { 50% { translate: 0 -6px; } }
+@keyframes pip-shadow { 50% { scale: 0.88 1; opacity: 0.07; } }
+@keyframes pip-pulse { from { scale: 1; opacity: 0.4; } to { scale: 2.4; opacity: 0; } }
+@keyframes pip-wave { 0%, 100% { rotate: 40deg; } 50% { rotate: 68deg; } }
+
+/* Pause and play, so the loop can always be stopped */
+.pip-toggle {
+  position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: 20px;
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-alt); color: var(--text);
+  transition: background-color var(--dur-hover) var(--ease);
+}
+.pip-toggle::after { content: ""; position: absolute; inset: -4px; }
+.pip-toggle:hover { background: #e8e8ed; }
+.pip-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.pip-toggle .ico-play, .pip-toggle.is-paused .ico-pause { display: none; }
+.pip-toggle.is-paused .ico-play { display: block; }

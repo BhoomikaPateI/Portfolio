@@ -92,57 +92,65 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-fallback" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container-text hero-inner">
+        <!-- Pip (short for pipeline). An original mascot drawn for this site. Motion lives in assets/js/pip.js. -->
+        <a class="pip" href="#work" data-pip>
+          <svg class="pip-art" role="img" aria-label="Pip, an animated mascot tossing a lead into a funnel" width="320" height="240" viewBox="0 0 320 240">
+            <defs>
+              <linearGradient id="pip-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#438ef2" /><stop offset="1" stop-color="#0455bf" />
+              </linearGradient>
+            </defs>
+            <ellipse id="pip-shadow" cx="140" cy="226" rx="46" ry="7" fill="#1d1d1f" opacity="0.1" />
+            <g id="pip-funnel">
+              <path d="M236 152h52l-18 36v34h-16v-34z" fill="#d7e3f7" />
+              <ellipse cx="262" cy="152" rx="26" ry="5" fill="#b9cdee" />
+            </g>
+            <g id="pip-hop">
+              <g id="pip-float">
+                <g id="pip-antenna">
+                  <rect x="138" y="38" width="4" height="30" rx="2" fill="#0455bf" />
+                  <circle id="pip-halo" cx="140" cy="34" r="8" fill="#438ef2" opacity="0.4" />
+                  <circle cx="140" cy="34" r="7" fill="#438ef2" />
+                </g>
+                <rect id="pip-arm-l" x="72" y="130" width="28" height="15" rx="7.5" fill="#0455bf" />
+                <rect id="pip-arm-r" x="180" y="130" width="28" height="15" rx="7.5" fill="#0455bf" />
+                <g id="pip-body">
+                  <rect x="92" y="64" width="96" height="142" rx="48" fill="url(#pip-grad)" />
+                  <rect x="106" y="88" width="68" height="54" rx="26" fill="#fff" />
+                  <ellipse cx="116" cy="127" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.8" />
+                  <ellipse cx="164" cy="127" rx="5.5" ry="3.5" fill="#ff8fa3" opacity="0.8" />
+                  <path d="M134 126q6 5 12 0" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+                <g id="pip-eyes">
+                  <circle cx="126" cy="111" r="6.5" fill="#1d1d1f" /><circle cx="154" cy="111" r="6.5" fill="#1d1d1f" />
+                  <circle cx="128.2" cy="108.8" r="2.1" fill="#fff" /><circle cx="156.2" cy="108.8" r="2.1" fill="#fff" />
+                </g>
+              </g>
+            </g>
+            <circle id="pip-lead" cx="208" cy="130" r="6" fill="#438ef2" />
+            <g id="pip-check">
+              <circle cx="286" cy="132" r="11" fill="#2aa84a" />
+              <path d="M281 132l3.6 3.6 6.4-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <span class="pip-bubble">Hi! Want to see the work?</span>
+        </a>
 
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow" data-hero-fade>Bhoomika Patel · GTM and demand generation leader · Toronto, ON</p>
-
-          <h1 class="hero-title hero-title-long" id="hero-title">
-            <span class="line"><span class="word">I</span> <span class="word">build</span> <span class="word">the</span> <span class="word">teams</span></span>
-            <span class="line"><span class="word">and</span> <span class="word">systems</span> <span class="word">that</span></span>
-            <span class="line"><span class="word gradient-text">fill</span> <span class="word gradient-text">the</span> <span class="word gradient-text">pipeline.</span></span>
-          </h1>
-
-          <p class="hero-lede" data-hero-fade>
-            I lead go-to-market teams and build the demand engine behind them: ICP, campaigns, lead scoring and routing in HubSpot and Salesforce, and reporting that ties marketing to revenue.
-          </p>
-
-          <dl class="case-stats hero-proof" data-hero-fade>
-            <div><dt>more qualified pipeline</dt><dd>78%</dd></div>
-            <div><dt>lower CAC on US$1.2M+ ad spend</dt><dd>35%</dd></div>
-            <div><dt>client pipeline generated</dt><dd>US$5.3M+</dd></div>
-            <div><dt>people led across 3 countries</dt><dd>33+</dd></div>
-          </dl>
-
-          <div class="hero-ctas" data-hero-fade>
-            <a href="#work" class="btn btn-primary" data-magnetic>
-              Explore my work
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            </a>
-            <a href="#contact" class="btn btn-ghost" data-magnetic>Discuss a role</a>
-            <a href="https://www.linkedin.com/in/aigtmp/" class="btn btn-ghost" target="_blank" rel="noopener" data-magnetic>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
-              LinkedIn
-            </a>
-          </div>
-
-          <p class="hero-availability" data-hero-fade>
-            <span class="avail-dot" aria-hidden="true"></span>
-            <span>Open to <strong>full-time</strong> roles · Based in <strong>Toronto</strong> · Open to <strong>relocation across Canada</strong></span>
-          </p>
-
-          <p class="hero-feature" data-hero-fade>
-            Featured build: <a href="projects/mql-routing-speed-to-lead.html">MQL routing and speed to lead for industrial demand response (Ontario IESO and PJM)</a>
-          </p>
+        <p class="eyebrow hero-eyebrow">Revenue Operations and GTM leader</p>
+        <h1 class="hero-headline" id="hero-title">Revenue, engineered.</h1>
+        <p class="subhead hero-subhead">I build the systems and teams that turn demand into pipeline you can forecast.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="#contact">Discuss a role</a>
         </div>
+        <p class="caption hero-caption">Open to full-time roles · Toronto · Open to relocation across Canada</p>
       </div>
 
-      <a href="#snapshot" class="scroll-cue" aria-label="Scroll to content">
-        <span></span>
-      </a>
+      <button type="button" class="pip-toggle" data-pip-toggle aria-label="Pause animation" hidden>
+        <svg class="ico-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1" /><rect x="8.5" y="1.5" width="3" height="11" rx="1" /></svg>
+        <svg class="ico-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4a.6.6 0 0 0 .9.5l8.3-5.2a.6.6 0 0 0 0-1L4.4 1.3a.6.6 0 0 0-.9.5z" /></svg>
+      </button>
     </section>
 
     <!-- ============ SNAPSHOT + PATHS ============ -->
@@ -1052,11 +1060,7 @@
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/pip.js" defer></script>
 
-  <!-- 3D hero -->
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-  </script>
-  <script type="module" src="assets/js/hero3d.js"></script>
 </body>
 </html>
