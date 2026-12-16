@@ -65,7 +65,7 @@ Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https:/
 ---
 
 ## Updating the site later
-- **Manual:** re-zip `index.html`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `assets/`, `projects/` and `mql-routing/`, then upload and extract in `public_html` (overwrite the existing files).
+- **Manual:** re-zip `index.html`, `resume.pdf`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `assets/`, `projects/` and `mql-routing/`, then upload and extract in `public_html` (overwrite the existing files).
 - **Auto-deploy from GitHub:** push the repo to `https://github.com/BhoomikaPateI/Portfolio`. Then in **Account A → hPanel → Advanced → Git**, add the repository (branch `main`, directory empty) and enable **Auto Deployment** with the webhook in GitHub → Settings → Webhooks. `public_html` must be empty for the first Git deploy. If the repo is private, add Hostinger's SSH key under GitHub → Settings → Deploy keys.
 
 ## Show the live Power BI report (optional)
