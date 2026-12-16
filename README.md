@@ -13,7 +13,6 @@ Portfolio site for Bhoomika Patel, positioned for RevOps, Demand Generation, GTM
 index.html                 home page
 projects/                  one page per project: three HubSpot builds and the Power BI dashboard
 mql-routing/               short address that opens the MQL routing project page
-resume.pdf                 the résumé the nav, Experience and Contact link to (add this file)
 assets/bhoomika.jpg        About photo (square, 800 x 800)
 assets/css/style.css       design tokens and every shared style, plus the home page sections
 assets/css/case.css        project pages: flow charts, calculators and the dashboard
@@ -58,7 +57,7 @@ Search `index.html` for `TODO` to find what's still open:
 
 - **FAQ, "When can you start?":** write the answer, then delete the word `hidden` from that question's `<details>` tag.
 
-**Résumé:** the nav, the Experience section and the Contact section link to `resume.pdf` in the site root. Add the file there. The PDF is public once uploaded, so check what contact details it shows.
+The site has no résumé download. It was removed in December 2026, so the résumé PDF is not part of the site.
 
 The LinkedIn profile (`https://www.linkedin.com/in/aigtmp/`) is linked from the Contact section, every footer and each project page. To change it, search all `.html` files for `linkedin.com/in/`.
 

@@ -226,7 +226,6 @@ strong, b { font-weight: 600; }
 .section-head { max-width: var(--w-text); margin-inline: auto; margin-bottom: var(--head-gap); text-align: center; }
 .section-head > .eyebrow + *, .section-head > .kicker + * { margin-top: 8px; }
 .section-head > .subhead, .section-head > .section-lede { margin-top: 12px; max-width: 34em; margin-inline: auto; }
-.section-head > .head-link { margin-top: 20px; }
 
 .grid { display: grid; gap: var(--grid-gap); }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
