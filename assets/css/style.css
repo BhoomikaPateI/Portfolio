@@ -894,3 +894,45 @@ button.text-link { text-align: left; }
   .js [data-reveal] { opacity: 1 !important; animation: none !important; }
   .pip-toggle, .panel-replay { display: none !important; }
 }
+
+/* ---------- 20. Hover cards ---------- */
+/* One behaviour for every .card: RevOps tiles, the project grid, leadership cards,
+   Approach steps and skill groups. Nothing is hidden behind hover, so touch devices
+   see the same content. */
+.card {
+  translate: 0 0; scale: 1;   /* set at rest too, so a hover does not create a new stacking context */
+  transition: translate var(--dur-hover) var(--ease), scale var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease);
+}
+.card .more { translate: 0 0; transition: translate var(--dur-hover) var(--ease); }
+
+/* The whole card is the link: the title link is stretched over it */
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.card:has(.card-link) :is(a:not(.card-link), button, summary) { position: relative; z-index: 1; }
+/* Cards that open in place: the "See the build" summary covers the card while it is closed */
+.story-more:not([open]) > summary::before { content: ""; position: absolute; inset: 0; }
+
+/* Hover */
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow-lift); }
+  .section-dark .card:hover { background: #2c2c2e; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover { translate: 0 -4px; scale: 1.01; }
+  .card:hover .more, .card:hover .story-more:not([open]) > summary { translate: 4px 0; }
+}
+
+/* Keyboard focus: the same lift, plus the ring drawn on the card */
+.card-link:focus-visible, .story-more:not([open]) > summary:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible),
+.card:has(.story-more:not([open]) > summary:focus-visible) {
+  outline: 2px solid var(--focus); outline-offset: 3px;
+  box-shadow: var(--shadow-lift);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:has(.card-link:focus-visible),
+  .card:has(.story-more:not([open]) > summary:focus-visible) { translate: 0 -4px; scale: 1.01; }
+  .card:has(.card-link:focus-visible) .more { translate: 4px 0; }
+}
+
+/* An open build is content to read and use, so it stays put */
+.card:has(.story-more[open]), .card:has(.story-more[open]):hover { translate: 0 0; scale: 1; box-shadow: var(--shadow-rest); }
