@@ -1,6 +1,6 @@
 # bhoomikapatel.com
 
-Portfolio site for Bhoomika Patel, positioned for RevOps, demand generation, GTM and AI automation roles. Based in Toronto and open to relocation across Canada.
+Portfolio site for Bhoomika Patel, positioned for RevOps, Demand Generation, GTM and AI Automation roles. Based in Toronto and open to relocation across Canada.
 
 - Static HTML, CSS and vanilla JavaScript. No build step, no frameworks and no third-party scripts
 - Apple-style design built on one set of tokens at the top of `assets/css/style.css`
