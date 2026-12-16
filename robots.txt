@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.bhoomikapatel.com/sitemap.xml

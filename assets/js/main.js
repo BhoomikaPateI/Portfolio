@@ -11,23 +11,6 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
-  /* ---------- Theme switcher ---------- */
-  var themeBtns = $$('[data-theme-set]');
-  function setTheme(theme, persist) {
-    root.setAttribute('data-theme', theme);
-    themeBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === theme));
-    });
-    var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
-    if (persist) { try { localStorage.setItem('bp-theme', theme); } catch (e) { /* storage unavailable */ } }
-    window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
-  }
-  themeBtns.forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set'), true); });
-  });
-  setTheme(root.getAttribute('data-theme') || 'dark', false);
-
   /* ---------- Header state ---------- */
   var header = $('[data-header]');
   var ticking = false;
@@ -73,7 +56,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'journey', 'services', 'skills', 'about', 'contact'].forEach(function (id) {
+    ['work', 'leadership', 'journey', 'skills', 'about', 'contact'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) sectionObs.observe(el);
     });
@@ -331,7 +314,6 @@
     if (hasHero) {
     gsap.from('.hero-title .word', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, delay: 0.1 });
     gsap.from('[data-hero-fade]', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.45 });
-    gsap.from('.hero-chips .chip', { scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.12, delay: 0.9, clearProps: 'transform' });
     }
 
     if (!window.ScrollTrigger) return;

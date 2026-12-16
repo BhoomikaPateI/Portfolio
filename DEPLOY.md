@@ -57,15 +57,26 @@ Upload `D:\Portfolio\Portfolio\.htaccess` into `public_html`. It forces `https:/
 
 - `https://www.bhoomikapatel.com` loads with a padlock.
 - `http://bhoomikapatel.com` redirects to `https://www.bhoomikapatel.com`.
-- The dark, light and white theme buttons work.
+- The filters on the Power BI dashboard page change the numbers.
+- `https://www.bhoomikapatel.com/mql-routing/` opens the MQL routing project page.
 - "View the workflow" and "View the Clay table" open the screenshots.
 - The email buttons open a message to itsbhoomikapatel@gmail.com.
 
 ---
 
 ## Updating the site later
-- **Manual:** re-zip `index.html`, `favicon.svg`, `assets/` and `projects/`, then upload and extract in `public_html` (overwrite the existing files).
+- **Manual:** re-zip `index.html`, `favicon.svg`, `sitemap.xml`, `robots.txt`, `assets/`, `projects/` and `mql-routing/`, then upload and extract in `public_html` (overwrite the existing files).
 - **Auto-deploy from GitHub:** push the repo to `https://github.com/BhoomikaPateI/Portfolio`. Then in **Account A → hPanel → Advanced → Git**, add the repository (branch `main`, directory empty) and enable **Auto Deployment** with the webhook in GitHub → Settings → Webhooks. `public_html` must be empty for the first Git deploy. If the repo is private, add Hostinger's SSH key under GitHub → Settings → Deploy keys.
+
+## Show the live Power BI report (optional)
+The dashboard page already has a web version and a screenshot. To add the live report from Power BI:
+
+1. Open the Peakfield report at `app.powerbi.com`.
+2. Choose **File → Embed report → Publish to web (public)**, then **Create embed code**.
+3. Copy the link under "Link you can send in email". It starts with `https://app.powerbi.com/view?r=`.
+4. In `projects/peakfield-pipeline-dashboard.html`, paste it between the quotes of `data-pbi-embed=""` and upload the file.
+
+Before you publish: "Publish to web" makes the report and its underlying rows public, and your Power BI admin must allow it. The model has a Company column with real company names next to simulated deal values, so remove or rename that column first.
 
 ## Alternative: keep everything in one account
 Ask Hostinger support (from Account B) to move the domain to Account A. After the move, skip Step 2, because the domain and hosting will be in the same account.
