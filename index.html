@@ -24,9 +24,7 @@
   <script>document.documentElement.classList.add('js');</script>
 
   <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/legacy.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/case.css" />
 
   <script type="application/ld+json">
   {
@@ -153,45 +151,95 @@
       </button>
     </section>
 
-    <!-- ============ SNAPSHOT + PATHS ============ -->
-    <section class="section snapshot" id="snapshot" aria-labelledby="snapshot-title">
+    <!-- ============ RESULTS ============ -->
+    <section class="section section-gray results" id="results" aria-labelledby="results-title">
       <div class="container">
-        <h2 class="sr-only" id="snapshot-title">At a glance</h2>
-        <dl class="glance" data-reveal>
-          <div class="glance-item glance-wide">
+        <h2 class="sr-only" id="results-title">Results</h2>
+        <dl class="stats" data-reveal>
+          <div class="stat"><dt>more qualified pipeline</dt><dd class="stat-num">78%</dd></div>
+          <div class="stat"><dt>lower CAC on US$1.2M+ ad spend</dt><dd class="stat-num">35%</dd></div>
+          <div class="stat"><dt>client pipeline generated</dt><dd class="stat-num">US$5.3M+</dd></div>
+          <div class="stat"><dt>people led across 3 countries</dt><dd class="stat-num">33+</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ THE SHORT VERSION ============ -->
+    <section class="section section-gray short" id="short-version" aria-labelledby="short-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="headline" id="short-title">The short version.</h2>
+        </header>
+        <dl class="facts" data-reveal>
+          <div class="fact fact-wide">
             <dt>Current roles</dt>
-            <dd>Head of Performance, True North Sage Consultants (team of 6)<br />Co-Founder, Mercatique Consultant (team of 33+)</dd>
+            <dd>Head of Performance, True North Sage Consultants<br />Co-Founder, Mercatique Consultant</dd>
           </div>
-          <div class="glance-item glance-wide">
+          <div class="fact fact-wide">
             <dt>Roles I'm targeting</dt>
-            <dd>GTM leadership · Demand generation · Revenue operations</dd>
+            <dd>Revenue Operations · GTM leadership · Demand generation</dd>
           </div>
-          <div class="glance-item">
-            <dt>Main tools</dt>
+          <div class="fact">
+            <dt>Scope</dt>
+            <dd>Teams of 6 and 33+ · 25+ clients in 13 markets · US$1.2M+ ad spend</dd>
+          </div>
+          <div class="fact">
+            <dt>Tools</dt>
             <dd>HubSpot, Salesforce, Clay, 6sense, Google Ads, LinkedIn Ads, Power BI</dd>
           </div>
-          <div class="glance-item">
-            <dt>Scope</dt>
-            <dd>Teams of 6 and 33+ · 25+ clients in 13 markets · US$1.2M+ ad spend managed</dd>
-          </div>
-          <div class="glance-item">
+          <div class="fact">
             <dt>Location</dt>
-            <dd>Toronto, ON · Open to relocation anywhere in Canada · Available for US Pacific hours</dd>
+            <dd>Toronto, ON · Open to relocation across Canada · Available for US Pacific hours</dd>
           </div>
         </dl>
+      </div>
+    </section>
 
-        <div class="paths paths-single">
-          <article class="path-card" data-reveal data-spot>
-            <div class="path-copy">
-              <p class="path-tag">Careers</p>
-              <h3>Hiring?</h3>
-              <p>See the teams I've led, my results and the systems I've built for GTM and demand generation roles.</p>
-            </div>
-            <div class="path-actions">
-              <a class="btn btn-primary btn-sm" href="#leadership">View leadership</a>
-              <a class="btn btn-ghost btn-sm" href="#experience">View experience</a>
-              <a class="btn btn-ghost btn-sm" href="#work">View projects</a>
-            </div>
+    <!-- ============ REVOPS ============ -->
+    <section class="section revops" id="revops" aria-labelledby="revops-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Revenue Operations</p>
+          <h2 class="headline" id="revops-title">One system, first touch to closed-won.</h2>
+          <p class="subhead">I set the rules, wire the CRM and build the reports leaders use to forecast.</p>
+        </header>
+
+        <div class="grid grid-3">
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#exp-tnsc">Lifecycle and handoff</a></h3>
+            <p>MQL-to-SQL rules that sales signs off on.</p>
+            <p class="card-proof">Lead-to-customer conversion up 42%.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#story-mql">Scoring and routing</a></h3>
+            <p>Every qualified lead gets an owner and a deadline.</p>
+            <p class="card-proof">Call task within 1 hour, escalation after 4.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#credentials">CRM architecture</a></h3>
+            <p>HubSpot Sales Hub, Marketing Hub and Salesforce, set up to scale.</p>
+            <p class="card-proof">HubSpot Revenue Operations certified.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#story-clay">Data and enrichment</a></h3>
+            <p>Clay waterfall enrichment, so reps get verified contacts.</p>
+            <p class="card-proof">5 automated research steps per lead.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#story-powerbi">Reporting and attribution</a></h3>
+            <p>One view of spend, funnel and pipeline.</p>
+            <p class="card-proof">Reporting time cut 83%.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="card-title"><a class="card-link" href="#exp-tnsc">Planning and forecasting</a></h3>
+            <p>Budgets and forecasts built with the C-suite.</p>
+            <p class="card-proof">85% of clients kept across a CA$803K portfolio.</p>
+            <span class="more" aria-hidden="true">Learn more ›</span>
           </article>
         </div>
       </div>
@@ -201,330 +249,41 @@
     <section class="section work" id="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="kicker">Work</p>
-          <h2 class="section-title" id="work-title">Selected projects.</h2>
-          <p class="section-lede">Seven projects, each with the problem, the solution and the result. Four have their own page with a working demo.</p>
+          <p class="eyebrow">Work</p>
+          <h2 class="headline" id="work-title">Selected work.</h2>
+          <p class="subhead">Seven builds. Each one fixes a revenue problem.</p>
         </header>
 
-        <!-- Project 1: TNSC -->
-        <article class="project" id="story-tnsc" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">TNSC Lead Intelligence Engine · True North Sage Consultants</p>
-            <h3 class="project-title">Every account, ranked and explained.</h3>
-            <p class="project-impact">Clear rules score every account first. AI writes a summary only for accounts that pass.</p>
-            <dl class="case-stats">
-              <div><dt>Scoring criteria</dt><dd>6</dd></div>
-              <div><dt>Priority levels</dt><dd>4</dd></div>
-              <div><dt>Accounts scored with reasons</dt><dd>100%</dd></div>
-            </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>The team had no shared definition of a good-fit account, so prioritization depended on personal judgment.</dd></div>
-              <div><dt>The approach</dt><dd>Six weighted criteria score each account against the ideal customer profile (ICP). Gemini then summarizes only the accounts above the threshold.</dd></div>
-            </dl>
-            <p class="case-label">The impact</p>
-            <ul class="project-points">
-              <li>Each account is labelled Hot, Warm, Review or Cold, with the reasons shown</li>
-              <li>One card shows the score, top contact, best-fit service and risks</li>
-              <li>Sales leaders can change the scoring rules themselves</li>
-            </ul>
-
-            <details class="tech">
-              <summary>Technical details</summary>
-              <ol class="tech-steps">
-                <li><b>Input</b> Sales Navigator CSV upload, parsed into accounts and decision-makers</li>
-                <li><b>Rules engine</b> Industry match +25 · size in range +15 · hiring signals +20 · founder/C-suite +25 · authority +10 · LinkedIn activity +5</li>
-                <li><b>Thresholds</b> 65+ Hot · 45–64 Warm · 30–44 Human Review · under 30 Cold</li>
-                <li><b>AI layer</b> Gemini runs only on qualifying accounts: summary, best-fit service, hot signals, risks</li>
-                <li><b>App</b> Dashboard on Vercel with search, progress tracking and editable scoring rules</li>
-              </ol>
-            </details>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/linkedin.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Sales Navigator</li><li>ICP scoring</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/gemini.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Gemini</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/vercel.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Vercel</li>
-            </ul>
-            <div class="project-links">
-              <a class="btn btn-primary btn-sm" href="https://tnsc-lead-intelligence-engine.vercel.app" target="_blank" rel="noopener">
-                Open live app
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel sim" data-sim data-tier="hot">
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">score-simulator</span>
-              </div>
-              <p class="sim-help" id="sim-help">Switch signals on and off to see how an account gets scored.</p>
-              <div class="sim-chips" role="group" aria-describedby="sim-help">
-                <button type="button" class="sim-chip" data-weight="25" aria-pressed="true"><span>Industry is an ICP match</span><b>+25</b></button>
-                <button type="button" class="sim-chip" data-weight="15" aria-pressed="true"><span>Company size in range</span><b>+15</b></button>
-                <button type="button" class="sim-chip" data-weight="20" aria-pressed="false"><span>Hiring or growth signals</span><b>+20</b></button>
-                <button type="button" class="sim-chip" data-weight="25" aria-pressed="true"><span>Founder or C-suite contact</span><b>+25</b></button>
-                <button type="button" class="sim-chip" data-weight="10" aria-pressed="true"><span>Decision-making authority</span><b>+10</b></button>
-                <button type="button" class="sim-chip" data-weight="5" aria-pressed="false"><span>Active on LinkedIn</span><b>+5</b></button>
-              </div>
-              <div class="sim-result" aria-live="polite">
-                <div class="sim-score"><span data-sim-total>75</span><small>/100</small></div>
-                <div class="sim-meter"><span data-sim-bar></span><i style="left:30%"></i><i style="left:45%"></i><i style="left:65%"></i></div>
-                <p class="sim-label">Priority: <strong data-sim-label>Hot</strong></p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: n8n -->
-        <article class="project project-flip" id="story-n8n" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">Instant AI Lead Responder · n8n</p>
-            <h3 class="project-title">Every inbound lead gets a personal reply.</h3>
-            <p class="project-impact">Claude drafts a reply as soon as a lead arrives. A team member approves it in Slack with one click.</p>
-            <dl class="case-stats">
-              <div><dt>Automated steps</dt><dd>6</dd></div>
-              <div><dt>To approve in Slack</dt><dd>1 click</dd></div>
-              <div><dt>Emails sent without approval</dt><dd>0</dd></div>
-            </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Each reply depended on someone researching the lead by hand, so response time and quality varied.</dd></div>
-              <div><dt>The approach</dt><dd>n8n checks the form, Claude drafts the reply and a team member approves it in Slack. The email is then sent from Gmail and logged in HubSpot.</dd></div>
-            </dl>
-            <p class="case-label">The impact</p>
-            <ul class="project-points">
-              <li>Replies are sent as soon as they are approved</li>
-              <li>No email is sent without a person's approval</li>
-              <li>Every reply is logged in HubSpot, and the sales team is notified</li>
-            </ul>
-
-            <details class="tech">
-              <summary>Technical details</summary>
-              <ol class="tech-steps">
-                <li><b>Trigger</b> HubSpot "contact created" event, with a code step that cleans up the data</li>
-                <li><b>Validate</b> Fetches the lead, confirms a form submission exists and checks the form ID against an allow-list</li>
-                <li><b>Draft</b> Claude writes the reply from the lead's details, using adjustable tone and offer settings</li>
-                <li><b>Approve</b> Slack message with Approve and Reject buttons; the workflow waits for a decision</li>
-                <li><b>Send &amp; log</b> Adds the Gmail signature, sends the email, logs it in HubSpot and alerts sales in Slack</li>
-                <li><b>Config</b> Shared settings (company, sender, value proposition, booking link, allowed forms) and a quality-check step</li>
-              </ol>
-            </details>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/n8n.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />n8n</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Claude</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/slack.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Slack</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/gmail.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Gmail</li>
-            </ul>
-            <div class="project-links">
-              <button type="button" class="btn btn-primary btn-sm" data-lightbox-open="n8n">
-                View the workflow
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel flow" data-flow>
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">instant-ai-lead-responder</span>
-                <span class="panel-badge">Published</span>
-              </div>
-              <ol class="flow-steps">
-                <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>HubSpot contact created</b><small>webhook trigger</small></div></li>
-                <li class="flow-step"><span class="flow-ico">✓</span><div><b>Validate form submission</b><small>allow-list · skip if not allowed</small></div></li>
-                <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Claude drafts the reply</b><small>prospect context + tone settings</small></div></li>
-                <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/slack.svg" alt="" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Slack approval</b><small>approve · reject → skip</small></div></li>
-                <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/gmail.svg" alt="" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Send via Gmail</b><small>with the sender's signature</small></div></li>
-                <li class="flow-step"><span class="flow-ico">↗</span><div><b>Log in HubSpot + alert sales</b><small>engagement + Slack post</small></div></li>
-              </ol>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: Clay -->
-        <article class="project" id="story-clay" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">Signal-Based Lead Gen · Clay</p>
-            <h3 class="project-title">Lead lists built from current hiring data.</h3>
-            <p class="project-impact">Companies that are hiring are selected first. Clay then finds the right contact, a verified email and a personalized opening line.</p>
-            <dl class="case-stats">
-              <div><dt>Automated research steps</dt><dd>5</dd></div>
-              <div><dt>Lead categories</dt><dd>3</dd></div>
-              <div><dt>Template opening lines</dt><dd>0</dd></div>
-            </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Static lead lists treat every company the same and quickly go out of date.</dd></div>
-              <div><dt>The approach</dt><dd>One table combines hiring data, the company's sales model, the decision-maker, a verified email and a personalized opening line.</dd></div>
-            </dl>
-            <p class="case-label">The impact</p>
-            <ul class="project-points">
-              <li>A whole list is researched in a single run, with no manual lookups</li>
-              <li>Each lead is sorted as Tier A, Review or Blocked</li>
-              <li>Opening lines are based on real company activity, not templates</li>
-            </ul>
-
-            <details class="tech">
-              <summary>Technical details</summary>
-              <ol class="tech-steps">
-                <li><b>Source</b> Canadian software companies, 11–200 employees</li>
-                <li><b>Signals</b> Open-job search across several data providers, a count of active openings and an AI summary of the sales model</li>
-                <li><b>People</b> Contacts at each company, with name, title and LinkedIn URL</li>
-                <li><b>Email</b> Work-email search across several providers; rows that fail an earlier step are skipped</li>
-                <li><b>Output</b> AI-personalized cold email, a lead score and a lead category</li>
-              </ol>
-            </details>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/clay.png" alt="" width="18" height="18" loading="lazy" decoding="async" />Clay</li><li>Data enrichment</li><li>AI personalization</li><li>Lead scoring</li>
-            </ul>
-            <div class="project-links">
-              <button type="button" class="btn btn-primary btn-sm" data-lightbox-open="clay">
-                View the Clay table
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel clay" data-clay>
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">signal-based-lead-gen</span>
-                <span class="panel-badge" data-clay-progress>0 / 6 enriched</span>
-              </div>
-              <div class="clay-scroll" role="region" aria-label="Clay table preview, scrolls sideways" tabindex="0">
-                <table class="clay-table">
-                  <thead>
-                    <tr><th scope="col">Company</th><th scope="col">Jobs</th><th scope="col">Email</th><th scope="col">Score</th><th scope="col">Route</th></tr>
-                  </thead>
-                  <tbody data-clay-body></tbody>
-                </table>
-              </div>
-              <p class="panel-note">6 of the 25 companies in the demo table.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: Peakfield Power BI -->
-        <article class="project project-flip" id="story-powerbi" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">Peakfield Demand Gen Dashboard · Power BI · Simulated data</p>
-            <h3 class="project-title">Spend, funnel and pipeline in one view.</h3>
-            <p class="project-impact">One Power BI dashboard ties spend, funnel, speed to lead and sourced pipeline to a 90-day pipeline target, with a web version you can filter. Peakfield Energy Software is a fictional company and the numbers are simulated.</p>
-            <dl class="case-stats">
-              <div><dt>DAX measures</dt><dd>22</dd></div>
-              <div><dt>KPIs on one page</dt><dd>7</dd></div>
-              <div><dt>Slicers: channel, segment, market</dt><dd>3</dd></div>
-            </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Leaders need one answer: is marketing on pace for its sourced-pipeline target, and at what cost?</dd></div>
-              <div><dt>The approach</dt><dd>A model with 2 tables and 22 DAX measures feeds a KPI strip, channel and pipeline views, a speed-to-lead chart and an A/B test table, with slicers for channel, segment and market.</dd></div>
-            </dl>
-            <p class="case-label">What it lets a leader see</p>
-            <ul class="project-points">
-              <li>Which channels turn spend into opportunities, not only MQLs</li>
-              <li>Sourced, influenced and sales-sourced pipeline against the 90-day target</li>
-              <li>How fast MQLs get a first call, by time bucket</li>
-            </ul>
-
-            <details class="tech">
-              <summary>Technical details</summary>
-              <ol class="tech-steps">
-                <li><b>Data</b> Funnel table with 219 rows: 200 leads plus 19 sales-sourced deals, with channel, segment, market, persona, stage, dates, spend and pipeline</li>
-                <li><b>Measures</b> 22 DAX measures, with number formats set in TMDL</li>
-                <li><b>Visuals</b> KPI strip, leads and cost per MQL by channel, pipeline by market and source, monthly trend, time to first call and an A/B results table</li>
-                <li><b>Filters</b> Slicers for channel, segment and market</li>
-                <li><b>Checks</b> Measures run in DAX query view matched the source totals: 200 leads, 63 MQLs, 15 meetings, 7 opportunities and $86,000 spend</li>
-                <li><b>Data</b> Company names and job titles are real, from Clay. Contact names are masked. Channels, stages, spend, deals and A/B results are simulated</li>
-              </ol>
-            </details>
-
-            <ul class="tags" aria-label="Technologies"><li class="has-logo"><img class="brand-logo" src="assets/img/logos/power-bi.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Power BI</li><li>DAX</li><li>Power Query</li><li>Dashboard design</li></ul>
-            <div class="project-links">
-              <a class="btn btn-primary btn-sm" href="projects/peakfield-pipeline-dashboard.html">
-                Open the live dashboard
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <button type="button" class="btn btn-ghost btn-sm" data-lightbox-open="powerbi">
-                View the Power BI screenshot
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel pbi" data-pbi>
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">peakfield-demand-gen</span>
-                <span class="panel-badge">Simulated data</span>
-              </div>
-
-              <dl class="ig-stats">
-                <div><dt>Total leads</dt><dd>200</dd></div>
-                <div><dt>MQLs</dt><dd>63</dd></div>
-                <div><dt>Sourced pipeline</dt><dd>$450K</dd></div>
-              </dl>
-
-              <p class="ig-chart-title">MQLs by channel</p>
-              <ul class="hbars">
-                <li><span>LinkedIn Ads</span><div class="hbar"><i style="--v:1"></i></div><b>26</b></li>
-                <li><span>Google Ads</span><div class="hbar"><i style="--v:.615"></i></div><b>16</b></li>
-                <li><span>Content and SEO</span><div class="hbar"><i style="--v:.308"></i></div><b>8</b></li>
-                <li><span>Webinar</span><div class="hbar"><i style="--v:.269"></i></div><b>7</b></li>
-                <li><span>BDR outbound</span><div class="hbar"><i style="--v:.231"></i></div><b>6</b></li>
-              </ul>
-
-              <p class="ig-chart-title">Pipeline by source</p>
-              <div class="share-bar" role="img" aria-label="Pipeline by source: sales-sourced 43.9%, marketing-influenced 38.6%, marketing-sourced 17.5%.">
-                <i class="s1" style="--w:43.9%"></i><i class="s2" style="--w:38.6%"></i><i class="s3" style="--w:17.5%"></i>
-              </div>
-              <ul class="share-legend">
-                <li><span class="sw s1"></span>Sales-sourced · $1.13M</li>
-                <li><span class="sw s2"></span>Marketing-influenced · $991K</li>
-                <li><span class="sw s3"></span>Marketing-sourced · $450K</li>
-              </ul>
-              <p class="panel-note">Simulated data for a fictional company. Values are read from the dashboard.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5: MQL routing -->
-        <article class="project" id="story-mql" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">MQL Routing and Speed-to-Lead · HubSpot + Clay</p>
-            <h3 class="project-title">Qualified leads get an owner and a deadline.</h3>
-            <p class="project-impact">A lead that scores 70 or more becomes an MQL with a named owner and a 1-hour call task. An alert fires if nobody contacts it within 4 hours.</p>
+        <!-- Featured 1: MQL routing -->
+        <article class="feature" id="story-mql" data-reveal>
+          <div class="feature-copy">
+            <p class="caption">MQL routing and speed to lead · HubSpot + Clay</p>
+            <h3 class="tile-headline">Qualified leads get an owner and a deadline.</h3>
+            <p class="feature-line">A lead that scores 70+ becomes an MQL with an owner and a 1-hour call task.</p>
             <dl class="case-stats">
               <div><dt>MQL threshold</dt><dd>70 pts</dd></div>
               <div><dt>Call task for the owner</dt><dd>1 hour</dd></div>
               <div><dt>Escalation after</dt><dd>4 hours</dd></div>
             </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Qualified leads from industrial energy buyers go cold when routing is manual: nobody owns the lead and response time is not measured.</dd></div>
-              <div><dt>The approach</dt><dd>Clay researches and scores 30 manufacturers. HubSpot scores each lead, routes it by market, creates a call task and checks the 4-hour deadline.</dd></div>
-            </dl>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/clay.png" alt="" width="18" height="18" loading="lazy" decoding="async" />Clay</li><li>Lead scoring</li><li>Lead routing</li>
+            <ul class="ticks">
+              <li>Routes by market: Ontario (IESO) or PJM.</li>
+              <li>Alerts after 4 hours without contact.</li>
+              <li>0 errors in the live test.</li>
             </ul>
-            <div class="project-links">
-              <a class="btn btn-primary btn-sm" href="projects/mql-routing-speed-to-lead.html">
-                View the build
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+            <div class="feature-actions">
+              <a class="text-link" href="projects/mql-routing-speed-to-lead.html">View the build ›</a>
+            <details class="how">
+              <summary>How it works</summary>
+              <dl class="how-list">
+                <div><dt>Challenge</dt><dd>Qualified leads from industrial energy buyers go cold when routing is manual: nobody owns the lead and response time is not measured.</dd></div>
+                <div><dt>Approach</dt><dd>Clay researches and scores 30 manufacturers. HubSpot scores each lead, routes it by market, creates a call task and checks the 4-hour deadline.</dd></div>
+              </dl>
+            </details>
             </div>
           </div>
-
-          <div class="project-visual" data-tilt>
+          <div class="feature-demo">
             <div class="panel">
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">mql-routing-flow</span>
-                <span class="panel-badge">12 steps</span>
-              </div>
+              <p class="panel-head"><span>MQL routing flow</span><span class="panel-badge">12 steps</span></p>
               <ol class="mfc" aria-label="MQL routing flow, simplified">
                 <li><div class="mfc-node is-start"><small>Trigger</small>Lead scores 70 or more</div></li>
                 <li><div class="mfc-node">Becomes an MQL, lead status New</div></li>
@@ -547,428 +306,520 @@
                   </ul>
                 </li>
               </ol>
-              <p class="panel-note">Simplified flow. Demo build for an industrial demand response scenario.</p>
+              <p class="panel-note">Simplified flow from a demand response demo.</p>
             </div>
           </div>
         </article>
 
-        <!-- Project 6: Signal-based outbound -->
-        <article class="project project-flip" id="story-outbound" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">Signal-Based Outbound and Deal Handoff · HubSpot Sales Hub</p>
-            <h3 class="project-title">Buying signals routed to the right team.</h3>
-            <p class="project-impact">A buying signal on a lead starts an outbound play that is routed by account tier. A booked meeting becomes an SQL with a pilot deal handed to the AE.</p>
+        <!-- Featured 2: TNSC -->
+        <article class="feature" id="story-tnsc" data-reveal>
+          <div class="feature-copy">
+            <p class="caption">TNSC Lead Intelligence Engine · True North Sage Consultants</p>
+            <h3 class="tile-headline">Every account, ranked and explained.</h3>
+            <p class="feature-line">Clear rules score every account, then AI summarizes the ones that pass.</p>
             <dl class="case-stats">
-              <div><dt>Workflow steps</dt><dd>27</dd></div>
-              <div><dt>Teams</dt><dd>3</dd></div>
-              <div><dt>Errors in the live test</dt><dd>0</dd></div>
+              <div><dt>Scoring criteria</dt><dd>6</dd></div>
+              <div><dt>Priority levels</dt><dd>4</dd></div>
+              <div><dt>Accounts scored with reasons</dt><dd>100%</dd></div>
             </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Outbound teams often treat every account the same and lose track of who owns the next step.</dd></div>
-              <div><dt>The approach</dt><dd>One workflow sends Tier 1 accounts to an AE-led 1-to-1 play, Tier 2 to a scaled SDR play and Tier 3 to marketing. Leads that never reply return to nurture.</dd></div>
-            </dl>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot Sales Hub</li><li>Account-based targeting</li><li>Round-robin routing</li><li>Deal automation</li>
+            <ul class="ticks">
+              <li>Each account is labelled Hot, Warm, Review or Cold.</li>
+              <li>One card shows score, top contact and risks.</li>
+              <li>Sales leaders edit the rules themselves.</li>
             </ul>
-            <div class="project-links">
-              <a class="btn btn-primary btn-sm" href="projects/signal-based-outbound.html">
-                View the build
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+            <div class="feature-actions">
+              <a class="text-link" href="https://tnsc-lead-intelligence-engine.vercel.app" target="_blank" rel="noopener">Open the live app ›</a>
+            <details class="how">
+              <summary>How it works</summary>
+              <dl class="how-list">
+                <div><dt>Challenge</dt><dd>The team had no shared definition of a good-fit account, so prioritization depended on personal judgment.</dd></div>
+                <div><dt>Approach</dt><dd>Six weighted criteria score each account against the ideal customer profile (ICP). Gemini then summarizes only the accounts above the threshold.</dd></div>
+              </dl>
+              <ol class="how-steps">
+                <li><b>Input</b> Sales Navigator CSV upload, parsed into accounts and decision-makers</li>
+                <li><b>Rules engine</b> Industry match +25 · size in range +15 · hiring signals +20 · founder/C-suite +25 · authority +10 · LinkedIn activity +5</li>
+                <li><b>Thresholds</b> 65+ Hot · 45–64 Warm · 30–44 Human Review · under 30 Cold</li>
+                <li><b>AI layer</b> Gemini runs only on qualifying accounts: summary, best-fit service, hot signals, risks</li>
+                <li><b>App</b> Dashboard on Vercel with search, progress tracking and editable scoring rules</li>
+              </ol>
+            </details>
             </div>
           </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel">
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">gtm-outbound-flow</span>
-                <span class="panel-badge">27 steps</span>
+          <div class="feature-demo">
+            <div class="panel sim" data-sim data-tier="hot">
+              <p class="panel-head"><span>Score simulator</span></p>
+              <p class="sim-help" id="sim-help">Toggle signals to see the score change.</p>
+              <div class="sim-chips" role="group" aria-describedby="sim-help">
+                <button type="button" class="sim-chip" data-weight="25" aria-pressed="true"><span>Industry is an ICP match</span><b>+25</b></button>
+                <button type="button" class="sim-chip" data-weight="15" aria-pressed="true"><span>Company size in range</span><b>+15</b></button>
+                <button type="button" class="sim-chip" data-weight="20" aria-pressed="false"><span>Hiring or growth signals</span><b>+20</b></button>
+                <button type="button" class="sim-chip" data-weight="25" aria-pressed="true"><span>Founder or C-suite contact</span><b>+25</b></button>
+                <button type="button" class="sim-chip" data-weight="10" aria-pressed="true"><span>Decision-making authority</span><b>+10</b></button>
+                <button type="button" class="sim-chip" data-weight="5" aria-pressed="false"><span>Active on LinkedIn</span><b>+5</b></button>
               </div>
-              <ol class="mfc" aria-label="Outbound play flow, simplified">
-                <li><div class="mfc-node is-start"><small>Trigger</small>Buying signal on a lead</div></li>
-                <li class="mfc-split is-3">
-                  <div class="mfc-node is-q">ICP tier?</div>
-                  <span class="mfc-fork" aria-hidden="true"></span>
-                  <ul class="mfc-branches">
-                    <li><small>Tier 1</small>AE-led 1-to-1 play</li>
-                    <li><small>Tier 2</small>Scaled SDR play</li>
-                    <li class="is-end"><small>Tier 3 or none</small>Back to nurture</li>
-                  </ul>
-                  <span class="mfc-join is-left2" aria-hidden="true"></span>
-                </li>
-                <li><div class="mfc-node">3-day cadence wait</div></li>
-                <li class="mfc-split">
-                  <div class="mfc-node is-q">Meeting booked?</div>
-                  <span class="mfc-fork" aria-hidden="true"></span>
-                  <ul class="mfc-branches">
-                    <li class="is-key"><small>Yes</small>SQL and a pilot deal for the AE</li>
-                    <li class="is-end"><small>No</small>Follow up, then recycle to marketing</li>
-                  </ul>
-                </li>
-              </ol>
-              <p class="panel-note">Simplified flow. Demo build for a Factory IoT scenario.</p>
+              <div class="sim-result" aria-live="polite">
+                <div class="sim-score"><span data-sim-total>75</span><small>/100</small></div>
+                <div class="sim-meter"><span data-sim-bar></span><i style="left:30%"></i><i style="left:45%"></i><i style="left:65%"></i></div>
+                <p class="sim-label">Priority: <strong data-sim-label>Hot</strong></p>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- Project 7: Persona nurture -->
-        <article class="project" id="story-nurture" data-reveal>
-          <div class="project-copy">
-            <p class="project-index">Persona Nurture and Sales Handoff · HubSpot Marketing Hub</p>
-            <h3 class="project-title">Only engaged leads reach sales.</h3>
-            <p class="project-impact">A guide download starts an email nurture written for the lead's role. Engaged leads are handed to an SDR as MQLs, and cold leads move to a long-term nurture list.</p>
+        <!-- Featured 3: Peakfield Power BI -->
+        <article class="feature" id="story-powerbi" data-reveal>
+          <div class="feature-copy">
+            <p class="caption">Peakfield demand gen dashboard · Power BI · Simulated data</p>
+            <h3 class="tile-headline">Spend, funnel and pipeline in one view.</h3>
+            <p class="feature-line">One dashboard ties spend, funnel and speed to lead to a 90-day pipeline target.</p>
             <dl class="case-stats">
-              <div><dt>Nurture emails</dt><dd>4</dd></div>
-              <div><dt>Personas</dt><dd>3</dd></div>
-              <div><dt>Days to the final check</dt><dd>12</dd></div>
+              <div><dt>DAX measures</dt><dd>22</dd></div>
+              <div><dt>KPIs on one page</dt><dd>7</dd></div>
+              <div><dt>Slicers</dt><dd>3</dd></div>
             </dl>
-
-            <dl class="case">
-              <div><dt>The challenge</dt><dd>Content leads are usually passed to sales the moment they download something, or they sit untouched.</dd></div>
-              <div><dt>The approach</dt><dd>Job title keywords sort each lead into an Operations, Maintenance or Unknown persona. Only a lead that clicks an email is handed to sales.</dd></div>
-            </dl>
-
-            <ul class="tags" aria-label="Technologies">
-              <li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot Marketing Hub</li><li>Email nurture</li><li>Persona segmentation</li><li>Sales handoff</li>
+            <ul class="ticks">
+              <li>Which channels turn spend into opportunities.</li>
+              <li>Pipeline by source against target.</li>
+              <li>How fast MQLs get a first call.</li>
             </ul>
-            <div class="project-links">
-              <a class="btn btn-primary btn-sm" href="projects/persona-nurture.html">
-                View the build
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+            <div class="feature-actions">
+              <a class="text-link" href="projects/peakfield-pipeline-dashboard.html">Open the live dashboard ›</a>
+              <button type="button" class="text-link" data-lightbox-open="powerbi">View the screenshot ›</button>
+            <details class="how">
+              <summary>How it works</summary>
+              <dl class="how-list">
+                <div><dt>Challenge</dt><dd>Leaders need one answer: is marketing on pace for its sourced-pipeline target, and at what cost?</dd></div>
+                <div><dt>Approach</dt><dd>A model with 2 tables and 22 DAX measures feeds a KPI strip, channel and pipeline views, a speed-to-lead chart and an A/B test table.</dd></div>
+              </dl>
+              <ol class="how-steps">
+                <li><b>Data</b> Funnel table with 219 rows: 200 leads plus 19 sales-sourced deals, with channel, segment, market, persona, stage, dates, spend and pipeline</li>
+                <li><b>Measures</b> 22 DAX measures, with number formats set in TMDL</li>
+                <li><b>Visuals</b> KPI strip, leads and cost per MQL by channel, pipeline by market and source, monthly trend, time to first call and an A/B results table</li>
+                <li><b>Filters</b> Slicers for channel, segment and market</li>
+                <li><b>Checks</b> Measures run in DAX query view matched the source totals: 200 leads, 63 MQLs, 15 meetings, 7 opportunities and $86,000 spend</li>
+                <li><b>Source</b> Peakfield Energy Software is a fictional company. Channels, stages, spend, deals and A/B results are simulated, and contact names are masked</li>
+              </ol>
+            </details>
             </div>
           </div>
-
-          <div class="project-visual" data-tilt>
-            <div class="panel">
-              <div class="panel-top">
-                <span class="panel-dot"></span><span class="panel-dot"></span><span class="panel-dot"></span>
-                <span class="panel-name">persona-nurture-flow</span>
-                <span class="panel-badge">27 steps</span>
+          <div class="feature-demo">
+            <div class="panel pbi" data-pbi>
+              <p class="panel-head"><span>Peakfield demand gen</span><span class="panel-badge">Simulated data</span></p>
+              <dl class="mini-stats">
+                <div><dt>Total leads</dt><dd>200</dd></div>
+                <div><dt>MQLs</dt><dd>63</dd></div>
+                <div><dt>Sourced pipeline</dt><dd>$450K</dd></div>
+              </dl>
+              <p class="chart-title">MQLs by channel</p>
+              <ul class="hbars">
+                <li><span>LinkedIn Ads</span><div class="hbar"><i style="--v:1"></i></div><b>26</b></li>
+                <li><span>Google Ads</span><div class="hbar"><i style="--v:.615"></i></div><b>16</b></li>
+                <li><span>Content and SEO</span><div class="hbar"><i style="--v:.308"></i></div><b>8</b></li>
+                <li><span>Webinar</span><div class="hbar"><i style="--v:.269"></i></div><b>7</b></li>
+                <li><span>BDR outbound</span><div class="hbar"><i style="--v:.231"></i></div><b>6</b></li>
+              </ul>
+              <p class="chart-title">Pipeline by source</p>
+              <div class="share-bar" role="img" aria-label="Pipeline by source: sales-sourced 43.9%, marketing-influenced 38.6%, marketing-sourced 17.5%.">
+                <i class="s1" style="--w:43.9%"></i><i class="s2" style="--w:38.6%"></i><i class="s3" style="--w:17.5%"></i>
               </div>
-              <ol class="mfc" aria-label="Persona nurture flow, simplified">
-                <li><div class="mfc-node is-start"><small>Trigger</small>Downtime cost guide downloaded</div></li>
-                <li class="mfc-split is-3">
-                  <div class="mfc-node is-q">Persona?</div>
-                  <span class="mfc-fork" aria-hidden="true"></span>
-                  <ul class="mfc-branches">
-                    <li><small>Operations</small>Email 1A</li>
-                    <li><small>Maintenance</small>Email 1B</li>
-                    <li><small>Unknown</small>Enrich task</li>
-                  </ul>
-                  <span class="mfc-join" aria-hidden="true"></span>
-                </li>
-                <li><div class="mfc-node">Email 2 after 3 days</div></li>
-                <li class="mfc-split">
-                  <div class="mfc-node is-q">Clicked an email by day 7?</div>
-                  <span class="mfc-fork" aria-hidden="true"></span>
-                  <ul class="mfc-branches">
-                    <li class="is-key"><small>Yes</small>MQL handed to an SDR</li>
-                    <li class="is-end"><small>No</small>Email 3, then long-term nurture</li>
-                  </ul>
-                </li>
-              </ol>
-              <p class="panel-note">Simplified flow. Demo build for a Factory IoT scenario.</p>
+              <ul class="share-legend">
+                <li><span class="sw s1"></span>Sales-sourced · $1.13M</li>
+                <li><span class="sw s2"></span>Marketing-influenced · $991K</li>
+                <li><span class="sw s3"></span>Marketing-sourced · $450K</li>
+              </ul>
             </div>
           </div>
         </article>
+
+        <!-- The other four builds -->
+        <div class="grid grid-2 stories">
+          <article class="card story" id="story-n8n" data-reveal>
+            <p class="caption">Instant AI Lead Responder · n8n</p>
+            <h3 class="card-title">Every inbound lead gets a personal reply.</h3>
+            <p>Claude drafts each reply. A team member approves it in Slack with 1 click.</p>
+            <p class="story-stat"><b class="stat-sm">0</b> emails sent without approval</p>
+            <details class="story-more">
+              <summary>See the build</summary>
+              <div class="story-body">
+                <ul class="ticks">
+                  <li>Replies are sent as soon as they are approved.</li>
+                  <li>No email is sent without a person's approval.</li>
+                  <li>Every reply is logged in HubSpot, and sales is notified.</li>
+                </ul>
+                <div class="panel flow" data-flow>
+                  <p class="panel-head"><span>Instant AI Lead Responder</span><button type="button" class="panel-replay" data-flow-replay>Replay</button></p>
+                  <ol class="flow-steps">
+                    <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>HubSpot contact created</b><small>webhook trigger</small></div></li>
+                    <li class="flow-step"><span class="flow-ico" aria-hidden="true">✓</span><div><b>Validate form submission</b><small>allow-list · skip if not allowed</small></div></li>
+                    <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Claude drafts the reply</b><small>prospect context + tone settings</small></div></li>
+                    <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/slack.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Slack approval</b><small>approve · reject → skip</small></div></li>
+                    <li class="flow-step"><span class="flow-ico"><img class="brand-logo" src="assets/img/logos/gmail.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /></span><div><b>Send via Gmail</b><small>with the sender's signature</small></div></li>
+                    <li class="flow-step"><span class="flow-ico" aria-hidden="true">↗</span><div><b>Log in HubSpot + alert sales</b><small>engagement + Slack post</small></div></li>
+                  </ol>
+                </div>
+                <dl class="how-list">
+                  <div><dt>Challenge</dt><dd>Each reply depended on someone researching the lead by hand, so response time and quality varied.</dd></div>
+                  <div><dt>Approach</dt><dd>n8n checks the form, Claude drafts the reply and a team member approves it in Slack. The email is sent from Gmail and logged in HubSpot.</dd></div>
+                </dl>
+                <p class="feature-links"><button type="button" class="text-link" data-lightbox-open="n8n">View the workflow ›</button></p>
+              </div>
+            </details>
+          </article>
+
+          <article class="card story" id="story-clay" data-reveal>
+            <p class="caption">Signal-Based Lead Gen · Clay</p>
+            <h3 class="card-title">Lead lists built from current hiring data.</h3>
+            <p>Clay finds the right contact, a verified email and a personalized opening line.</p>
+            <p class="story-stat"><b class="stat-sm">5</b> automated research steps</p>
+            <details class="story-more">
+              <summary>See the build</summary>
+              <div class="story-body">
+                <ul class="ticks">
+                  <li>A whole list is researched in a single run, with no manual lookups.</li>
+                  <li>Each lead is sorted as Tier A, Review or Blocked.</li>
+                  <li>Opening lines come from real company activity, not templates.</li>
+                </ul>
+                <div class="panel clay" data-clay>
+                  <p class="panel-head"><span>Sample data</span><span class="panel-badge" data-clay-progress>0 / 6 enriched</span><button type="button" class="panel-replay" data-clay-replay>Replay</button></p>
+                  <div class="clay-scroll" role="region" aria-label="Clay table preview with sample data, scrolls sideways" tabindex="0">
+                    <table class="clay-table">
+                      <thead>
+                        <tr><th scope="col">Company</th><th scope="col">Jobs</th><th scope="col">Email</th><th scope="col">Score</th><th scope="col">Route</th></tr>
+                      </thead>
+                      <tbody data-clay-body></tbody>
+                    </table>
+                  </div>
+                  <p class="panel-note">Sample data. Company names are placeholders.</p>
+                </div>
+                <dl class="how-list">
+                  <div><dt>Challenge</dt><dd>Static lead lists treat every company the same and quickly go out of date.</dd></div>
+                  <div><dt>Approach</dt><dd>One table combines hiring data, the company's sales model, the decision-maker, a verified email and a personalized opening line.</dd></div>
+                </dl>
+                <p class="feature-links"><button type="button" class="text-link" data-lightbox-open="clay">View the Clay table ›</button></p>
+              </div>
+            </details>
+          </article>
+
+          <article class="card story" id="story-outbound" data-reveal>
+            <p class="caption">Signal-based outbound and deal handoff · HubSpot Sales Hub</p>
+            <h3 class="card-title"><a class="card-link" href="projects/signal-based-outbound.html">Buying signals routed to the right team.</a></h3>
+            <p>A buying signal starts an outbound play, routed by account tier.</p>
+            <p class="story-stat"><b class="stat-sm">27</b> workflow steps</p>
+            <span class="more" aria-hidden="true">See the build ›</span>
+          </article>
+
+          <article class="card story" id="story-nurture" data-reveal>
+            <p class="caption">Persona nurture and sales handoff · HubSpot Marketing Hub</p>
+            <h3 class="card-title"><a class="card-link" href="projects/persona-nurture.html">Only engaged leads reach sales.</a></h3>
+            <p>A guide download starts an email nurture written for the lead's role.</p>
+            <p class="story-stat"><b class="stat-sm">3</b> personas</p>
+            <span class="more" aria-hidden="true">See the build ›</span>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ============ LEADERSHIP ============ -->
-    <section class="section leadership" id="leadership" aria-labelledby="leadership-title">
+    <section class="section section-gray leadership" id="leadership" aria-labelledby="leadership-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="kicker">Leadership</p>
-          <h2 class="section-title" id="leadership-title">Teams I've built and led.</h2>
-          <p class="section-lede">I built a team from the early stage, and I lead one today. I hire, set goals, coach and review results every week.</p>
+          <p class="eyebrow">Leadership</p>
+          <h2 class="headline" id="leadership-title">Teams I've built and led.</h2>
+          <p class="subhead">I hire, set goals, coach and review results every week.</p>
         </header>
 
-        <div class="insight-grid lead-grid">
-          <article class="insight-card lead-card" data-reveal data-spot>
-            <p class="insight-tag">Built</p>
-            <h3>Mercatique Consultant</h3>
-            <p>Co-founded the firm and grew the team to 33+ people across Canada, the US and India. Hired for marketing, media buying, content, sales development, software development, finance and data roles, and wrote the SOPs and training for the firm's GTM and automation tools.</p>
-            <dl class="lead-stats">
+        <div class="grid grid-3">
+          <article class="card" data-reveal>
+            <p class="caption card-tag">Built</p>
+            <h3 class="card-title"><a class="card-link" href="#exp-mercatique">Mercatique Consultant</a></h3>
+            <p>Co-founded the firm and grew it to 33+ people across Canada, the US and India.</p>
+            <dl class="card-stats">
               <div><dt>people across 3 countries</dt><dd>33+</dd></div>
               <div><dt>clients in 13 markets</dt><dd>5 <span aria-hidden="true">→</span><span class="sr-only"> to </span> 25+</dd></div>
               <div><dt>gross margin, with P&amp;L ownership</dt><dd>40%+</dd></div>
             </dl>
           </article>
-          <article class="insight-card lead-card" data-reveal data-spot>
-            <p class="insight-tag">Leading now</p>
-            <h3>True North Sage Consultants</h3>
-            <p>Lead a team of 6 and manage planning, budgeting and forecasting with C-suite leaders. Align marketing, sales and product teams on shared KPIs and present results in quarterly business reviews, retaining 85% of clients across a CA$803K portfolio.</p>
-            <dl class="lead-stats">
+          <article class="card" data-reveal>
+            <p class="caption card-tag">Leading now</p>
+            <h3 class="card-title"><a class="card-link" href="#exp-tnsc">True North Sage Consultants</a></h3>
+            <p>I lead a team of 6 and plan, budget and forecast with the C-suite.</p>
+            <dl class="card-stats">
               <div><dt>direct reports</dt><dd>6</dd></div>
               <div><dt>more qualified pipeline</dt><dd>78%</dd></div>
               <div><dt>lower CAC</dt><dd>35%</dd></div>
             </dl>
           </article>
-          <article class="insight-card lead-card" data-reveal data-spot>
-            <p class="insight-tag">Revenue</p>
-            <h3>Sales and client results</h3>
-            <p>Lead sales at Mercatique from prospecting to contract negotiation. Client programs generated US$5.3M+ in pipeline and US$3.1M+ in closed deals. 82% of clients stayed, and 15 expanded to additional services.</p>
-            <dl class="lead-stats">
-              <div><dt>proposals won</dt><dd>48%</dd></div>
+          <article class="card" data-reveal>
+            <p class="caption card-tag">Revenue</p>
+            <h3 class="card-title"><a class="card-link" href="#exp-mercatique">Sales and client results</a></h3>
+            <p>I lead sales from prospecting to contract. 82% of clients stayed, and 15 expanded.</p>
+            <dl class="card-stats">
               <div><dt>client pipeline</dt><dd>US$5.3M+</dd></div>
               <div><dt>closed deals for clients</dt><dd>US$3.1M+</dd></div>
+              <div><dt>proposals won</dt><dd>48%</dd></div>
             </dl>
           </article>
         </div>
 
-        <div class="engage" data-reveal>
-          <h3 class="engage-title">How I lead.</h3>
-          <ul class="engage-list">
-            <li><b>Shared numbers.</b><span>Marketing, sales and product work to the same KPIs, and I report results in C-suite quarterly reviews.</span></li>
-            <li><b>Written playbooks.</b><span>SOPs and onboarding playbooks let the team run without waiting on me.</span></li>
-            <li><b>Weekly reviews.</b><span>Everyone has clear goals and a weekly check on progress.</span></li>
+        <div class="lead-how" data-reveal>
+          <h3 class="card-title">How I lead.</h3>
+          <ul class="grid grid-3">
+            <li><b>Shared numbers.</b> Marketing, sales and product work to the same KPIs.</li>
+            <li><b>Written playbooks.</b> SOPs let the team run without waiting on me.</li>
+            <li><b>Weekly reviews.</b> Clear goals and a weekly check on progress.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ EXPERIENCE JOURNEY ============ -->
-    <section class="section journey" id="experience" aria-labelledby="journey-title">
-      <div class="container">
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container-text">
         <header class="section-head" data-reveal>
-          <p class="kicker">Experience</p>
-          <h2 class="section-title" id="journey-title">Experience.</h2>
-          <p class="section-lede">Roles, companies and results.</p>
+          <p class="eyebrow">Experience</p>
+          <h2 class="headline" id="experience-title">Where I've delivered.</h2>
+          <p class="subhead">8+ years across RevOps, GTM, AI automation and IoT systems.</p>
+          <p class="head-link"><a class="text-link" href="resume.pdf" download="Bhoomika-Patel-Resume.pdf">Download résumé ›</a></p>
         </header>
 
         <ol class="timeline">
-          <li class="tl-item is-current" data-reveal>
-            <div class="tl-when"><span>Jul 2025 – Present</span><b class="tl-badge">Current</b></div>
+          <li class="tl-item" id="exp-tnsc" data-reveal>
+            <p class="caption tl-when">Jul 2025 – Present</p>
             <div class="tl-body">
-              <h3 class="tl-role">Head of Performance (contract, full-time)</h3>
-              <p class="tl-company">True North Sage Consultants · Toronto, ON</p>
+              <h3 class="card-title">Head of Performance</h3>
+              <p class="tl-company">True North Sage Consultants · Toronto, ON · Contract, full-time</p>
               <ul class="tl-points">
-                <li>Lead a team of 6 and manage planning, budgeting and forecasting with C-suite leaders.</li>
-                <li>Grew qualified pipeline 78% through ICP definition and account-based campaigns, using 6sense intent data, Clay and LinkedIn Sales Navigator to decide which accounts to target and when.</li>
-                <li>Managed US$1.2M+ in ad spend across Google, Meta and LinkedIn Ads. Raised marketing ROI 76% and cut CAC 35%, confirmed with incrementality testing.</li>
-                <li>Built Power BI and Tableau attribution dashboards from 5 platform reports, cutting reporting time 83% and contributing to 40% revenue growth and CA$500K+ in new pipeline.</li>
-                <li>Ran B2B email and LinkedIn outreach for a client: 47 qualified meetings in 3 months and 6 closed deals worth about CA$482K.</li>
-                <li>Defined MQL-to-SQL criteria with sales and set up lead scoring and routing in HubSpot and Salesforce, lifting lead-to-customer conversion 42%.</li>
+                <li>78% more qualified pipeline through ICP definition and account-based campaigns.</li>
+                <li>35% lower CAC and 76% higher marketing ROI on US$1.2M+ ad spend.</li>
+                <li>83% less reporting time with Power BI and Tableau dashboards.</li>
+                <li>42% higher lead-to-customer conversion from MQL-to-SQL rules set with sales.</li>
               </ul>
-              <ul class="tags" aria-label="Skills and tools"><li>Team leadership</li><li>Budgeting and forecasting</li><li>ABM</li><li>Paid media</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/salesforce.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Salesforce</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/6sense.png" alt="" width="18" height="18" loading="lazy" decoding="async" />6sense</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/power-bi.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Power BI</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/tableau.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Tableau</li></ul>
             </div>
           </li>
-          <li class="tl-item is-current" data-reveal>
-            <div class="tl-when"><span>Jan 2026 – Present</span><b class="tl-badge">Current</b></div>
+          <li class="tl-item" id="exp-ai" data-reveal>
+            <p class="caption tl-when">Jan 2026 – Present</p>
             <div class="tl-body">
-              <h3 class="tl-role">AI Automation Engineer (LLM and GTM)</h3>
+              <h3 class="card-title">AI Automation Engineer (LLM and GTM)</h3>
               <p class="tl-company">Mercatique Consultant · Toronto, ON</p>
               <ul class="tl-points">
-                <li>Built n8n, Make and Zapier workflows that enrich 5,000+ contacts a month and sync them to HubSpot, cutting research and data entry time 46% and lifting qualified leads 20%.</li>
-                <li>Designed LangGraph account research agents with tool calling, retries and human approval steps, reaching a 95% workflow success rate.</li>
-                <li>Built retrieval-augmented generation (RAG) applications, including an internal search tool for SOPs and campaign assets across 25+ clients, reaching 85% accuracy in testing.</li>
-                <li>Delivered an LLM support assistant that resolves over 60% of inquiries without a human agent.</li>
+                <li>5,000+ contacts enriched a month by n8n, Make and Zapier workflows.</li>
+                <li>46% less research and data entry time, and 20% more qualified leads.</li>
+                <li>95% workflow success rate for LangGraph research agents.</li>
               </ul>
-              <ul class="tags" aria-label="Skills and tools"><li class="has-logo"><img class="brand-logo" src="assets/img/logos/n8n.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />n8n</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/make.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Make</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/zapier.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Zapier</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/openai.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />OpenAI</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Claude</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/langgraph.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />LangGraph</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/python.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Python</li><li>RAG</li><li>AI agents</li></ul>
             </div>
           </li>
-          <li class="tl-item is-current" data-reveal>
-            <div class="tl-when"><span>Jan 2024 – Present</span><b class="tl-badge">Current</b></div>
+          <li class="tl-item" id="exp-mercatique" data-reveal>
+            <p class="caption tl-when">Jan 2024 – Present</p>
             <div class="tl-body">
-              <h3 class="tl-role">Co-Founder</h3>
+              <h3 class="card-title">Co-Founder</h3>
               <p class="tl-company">Mercatique Consultant · Toronto, ON</p>
               <ul class="tl-points">
-                <li>Grew the firm from 5 to 25+ clients in 13 markets by leading sales from prospecting to contract negotiation, closing 48% of proposals. Client programs generated US$5.3M+ in pipeline and US$3.1M+ in closed deals.</li>
-                <li>Ran GTM programs that reached 3M+ people across ABM, SEO, SEM, paid media and lifecycle email, lifting qualified leads 35% and cutting acquisition cost 25%.</li>
-                <li>Grew the team to 33+ people across Canada, the US and India, and managed the P&amp;L, pricing and project costing with gross margins at 40% or better.</li>
-                <li>Set up HubSpot pipelines, ICP scoring, lead routing and CASL-compliant email for each client, cutting lead response time from days to under 2 hours.</li>
-                <li>Ran LinkedIn campaigns for a government-owned utilities client in Saudi Arabia with messaging for 6 audiences, growing its LinkedIn audience 21x in 1.6 years.</li>
-                <li>Retained 82% of clients, with 15 expanding to additional services, and delivered 90% of projects on time.</li>
+                <li>25+ clients in 13 markets, up from 5, with 48% of proposals won.</li>
+                <li>US$5.3M+ in client pipeline and US$3.1M+ in closed deals.</li>
+                <li>33+ people across 3 countries, with gross margins of 40% or better.</li>
               </ul>
-              <ul class="tags" aria-label="Skills and tools"><li>GTM strategy</li><li>Sales</li><li>Hiring</li><li>P&amp;L</li><li>ABM</li><li>Lifecycle email</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />HubSpot</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/mailchimp.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Mailchimp</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/wordpress.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />WordPress</li></ul>
             </div>
           </li>
-          <li class="tl-item" data-reveal>
-            <div class="tl-when"><span>Sep 2025 – Dec 2025</span></div>
+          <li class="tl-item" id="exp-kinectrics" data-reveal>
+            <p class="caption tl-when">Sep 2025 – Dec 2025</p>
             <div class="tl-body">
-              <h3 class="tl-role">Machine Learning Engineer (co-op)</h3>
+              <h3 class="card-title">Machine Learning Engineer (co-op)</h3>
               <p class="tl-company">Kinectrics · Toronto, ON</p>
               <ul class="tl-points">
-                <li>Built a generative AI platform for nuclear fuel channel engineering, covering inspection data, document search and defect image analysis.</li>
-                <li>Indexed 1M+ engineering records, regulatory files and inspection notes, cutting manual document search time 60%.</li>
-                <li>Designed a multi-agent retrieval system that routes each request to a SQL agent or a document agent, removing a manual step for engineers.</li>
+                <li>1M+ engineering records indexed for a nuclear fuel channel AI platform, cutting document search time 60%.</li>
+                <li>2 agents, SQL and document, take each request with no manual routing.</li>
               </ul>
-              <ul class="tags" aria-label="Skills and tools"><li class="has-logo"><img class="brand-logo" src="assets/img/logos/python.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Python</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/langchain.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />LangChain</li><li>FAISS</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/fastapi.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />FastAPI</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/react.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />React</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/postgresql.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />PostgreSQL</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/docker.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Docker</li></ul>
             </div>
           </li>
-          <li class="tl-item" data-reveal>
-            <div class="tl-when"><span>Jun 2018 – Nov 2023</span></div>
+          <li class="tl-item" id="exp-dreamhome" data-reveal>
+            <p class="caption tl-when">Jun 2018 – Nov 2023</p>
             <div class="tl-body">
-              <h3 class="tl-role">System Integrator</h3>
+              <h3 class="card-title">System Integrator</h3>
               <p class="tl-company">Dream Home · India</p>
               <ul class="tl-points">
-                <li>Delivered 50+ smart home and IoT projects, from client requirements through handover.</li>
-                <li>Built over-the-air update pipelines that cut service downtime 50%.</li>
+                <li>50+ smart home and IoT projects delivered, with 50% less downtime from over-the-air updates.</li>
               </ul>
-              <ul class="tags" aria-label="Skills and tools"><li>Systems integration</li><li>IoT</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/python.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />Python</li><li class="has-logo"><img class="brand-logo" src="assets/img/logos/c.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />C</li><li>MQTT</li></ul>
             </div>
           </li>
         </ol>
 
-        <div class="creds">
-          <div class="cred-block" data-reveal>
-            <h3 class="cred-title">Education</h3>
+        <div class="grid grid-2 creds" id="credentials">
+          <div data-reveal>
+            <h3 class="card-title">Certifications</h3>
             <ul class="cred-list">
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/george-brown.svg" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>Postgraduate Certificate, Applied A.I. Solutions Development</b><span>George Brown College, Toronto · 2025</span></div></li>
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/sask-polytech.jpg" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>Postgraduate Certificate, Cybersecurity</b><span>Saskatchewan Polytechnic, Saskatoon · 2024</span></div></li>
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/charusat.png" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>Bachelor of Technology, Electronics and Communication Engineering</b><span>Charusat University, India · 2014 to 2018</span></div></li>
+              <li><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>HubSpot Revenue Operations Certified</b><span>HubSpot Academy · November 2026</span></p></li>
+              <li><img class="brand-logo" src="assets/img/logos/mckinsey.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>McKinsey.org Forward Program, Core Skills Level</b><span>McKinsey &amp; Company · December 2026</span></p></li>
+              <li><img class="brand-logo" src="assets/img/logos/ibm.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>Enterprise Design Thinking Practitioner</b><span>IBM · April 2025</span></p></li>
             </ul>
           </div>
-          <div class="cred-block" data-reveal>
-            <h3 class="cred-title">Certifications</h3>
+          <div data-reveal>
+            <h3 class="card-title">Education</h3>
             <ul class="cred-list">
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/mckinsey.svg" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>McKinsey.org Forward Program, Core Skills Level</b><span>McKinsey &amp; Company · December 2026</span></div></li>
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/hubspot.svg" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>HubSpot Revenue Operations Certified</b><span>HubSpot Academy · November 2026</span></div></li>
-              <li><img class="brand-logo cred-logo" src="assets/img/logos/ibm.svg" alt="" width="64" height="48" loading="lazy" decoding="async" /><div><b>Enterprise Design Thinking Practitioner</b><span>IBM · April 2025</span></div></li>
+              <li><img class="brand-logo" src="assets/img/logos/george-brown.svg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>Postgraduate Certificate, Applied A.I. Solutions Development</b><span>George Brown College, Toronto · 2025</span></p></li>
+              <li><img class="brand-logo" src="assets/img/logos/sask-polytech.jpg" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>Postgraduate Certificate, Cybersecurity</b><span>Saskatchewan Polytechnic, Saskatoon · 2024</span></p></li>
+              <li><img class="brand-logo" src="assets/img/logos/charusat.png" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" /><p><b>Bachelor of Technology, Electronics and Communication Engineering</b><span>Charusat University, India · 2014 to 2018</span></p></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section class="section stack" id="skills" aria-labelledby="skills-title">
+    <!-- ============ APPROACH (the one dark section) ============ -->
+    <section class="section section-dark approach" id="approach" aria-labelledby="approach-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="kicker">Skills</p>
-          <h2 class="section-title" id="skills-title">Skills and tools.</h2>
-          <p class="section-lede">Seven areas, grouped by the work they support.</p>
+          <p class="eyebrow">Approach</p>
+          <h2 class="headline" id="approach-title">Rules first. Then AI.</h2>
+          <p class="subhead">Clear rules come first, automation handles repeat work and people approve what customers see.</p>
         </header>
 
-        <div class="bento">
-          <div class="bento-card bento-lg" data-reveal data-spot>
-            <div class="bento-lg-copy">
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg></div>
-            <h3>Go-to-market and demand generation</h3>
-            <p>GTM strategy, ideal customer profile and account-based programs across outbound, lifecycle email and webinars.</p>
-            <ul class="tags" aria-label="Skills"><li>GTM strategy</li><li>ICP</li><li>ABM</li><li>Outbound email and LinkedIn</li><li>Lifecycle email</li><li>Webinars</li><li>Intent data</li></ul>
-            </div>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />HubSpot</li><li><img class="brand-logo" src="assets/img/logos/mailchimp.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Mailchimp</li><li><img class="brand-logo" src="assets/img/logos/clay.png" alt="" width="28" height="28" loading="lazy" decoding="async" />Clay</li><li><img class="brand-logo" src="assets/img/logos/apollo.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Apollo.io</li><li><img class="brand-logo" src="assets/img/logos/6sense.png" alt="" width="28" height="28" loading="lazy" decoding="async" />6sense</li><li><img class="brand-logo" src="assets/img/logos/linkedin.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Sales Navigator</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12h4l5-6M11.5 12l5 6"/></svg></div>
-            <h3>Revenue and sales operations</h3>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />HubSpot Marketing Hub and Sales Hub</li><li><img class="brand-logo" src="assets/img/logos/salesforce.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Salesforce</li></ul>
-            <ul class="tags" aria-label="Skills"><li>CRM administration</li><li>Lead scoring and routing</li><li>MQL-to-SQL handoff</li><li>Pipeline management</li><li>Attribution reporting</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v6H3zM3 13h8v8H3zM15 13h6v8h-6z"/></svg></div>
-            <h3>Performance marketing</h3>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/google-ads.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Google Ads</li><li><img class="brand-logo" src="assets/img/logos/meta.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Meta Ads Manager</li><li><img class="brand-logo" src="assets/img/logos/linkedin.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />LinkedIn Campaign Manager</li></ul>
-            <ul class="tags" aria-label="Skills"><li>SEO</li><li>AEO</li><li>GEO</li><li>A/B testing</li><li>Incrementality testing</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div>
-            <h3>Tracking and analytics</h3>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/google-tag-manager.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Google Tag Manager</li><li><img class="brand-logo" src="assets/img/logos/google-analytics.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />GA4</li><li><img class="brand-logo" src="assets/img/logos/bigquery.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />BigQuery</li><li><img class="brand-logo" src="assets/img/logos/sql.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />SQL</li><li><img class="brand-logo" src="assets/img/logos/power-bi.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Power BI</li><li><img class="brand-logo" src="assets/img/logos/tableau.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Tableau</li></ul>
-            <ul class="tags" aria-label="Skills"><li>Conversion tracking</li><li>Meta Pixel</li><li>LinkedIn Insight Tag</li><li>UTM tracking</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
-            <h3>AI automation and GTM engineering</h3>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/n8n.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />n8n</li><li><img class="brand-logo" src="assets/img/logos/make.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Make</li><li><img class="brand-logo" src="assets/img/logos/zapier.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Zapier</li><li><img class="brand-logo" src="assets/img/logos/openai.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />OpenAI</li><li><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Claude</li><li><img class="brand-logo" src="assets/img/logos/langchain.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />LangChain</li><li><img class="brand-logo" src="assets/img/logos/langgraph.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />LangGraph</li><li><img class="brand-logo" src="assets/img/logos/mcp.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />MCP</li><li><img class="brand-logo" src="assets/img/logos/pydantic.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Pydantic</li><li><img class="brand-logo" src="assets/img/logos/python.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Python</li><li><img class="brand-logo" src="assets/img/logos/docker.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Docker</li></ul>
-            <ul class="tags" aria-label="Skills"><li>RAG</li><li>AI agents</li><li>REST APIs</li><li>Webhooks</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
-            <h3>Web development</h3>
-            <ul class="tools" aria-label="Tools"><li><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />HubSpot CMS</li><li><img class="brand-logo" src="assets/img/logos/wordpress.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />WordPress</li><li><img class="brand-logo" src="assets/img/logos/html5.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />HTML</li><li><img class="brand-logo" src="assets/img/logos/css.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />CSS</li><li><img class="brand-logo" src="assets/img/logos/javascript.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />JavaScript</li><li><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Claude Code</li><li><img class="brand-logo" src="assets/img/logos/cursor.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />Cursor</li></ul>
-            <ul class="tags" aria-label="Skills"><li>Lovable</li></ul>
-          </div>
-          <div class="bento-card" data-reveal data-spot>
-            <div class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a4 4 0 0 0-3-3.9M9 20H2v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 8a3 3 0 1 1-6 0"/></svg></div>
-            <h3>Executive leadership</h3>
-            <ul class="tags" aria-label="Skills"><li>P&amp;L management</li><li>Budgeting and forecasting</li><li>Pricing</li><li>C-suite stakeholder management</li><li>Team hiring and development</li><li>Cross-functional leadership</li><li>SOP development</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ APPROACH ============ -->
-    <section class="section process" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="kicker">Approach</p>
-          <h2 class="section-title" id="process-title">Rules first. Then AI.</h2>
-          <p class="section-lede">Clear rules come first, automation handles repetitive work, and people approve anything customers see.</p>
-        </header>
-
-        <div class="process-wrap">
-          <svg class="process-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 60 C 150 0, 250 120, 400 60 S 650 0, 800 60 S 950 110, 1000 60" />
-          </svg>
-          <ol class="process-steps">
-            <li class="process-step" data-reveal>
-              <span class="step-num">01</span>
-              <h3>Signal</h3>
-              <p>Collect buying signals: hiring, form submissions, CRM activity and LinkedIn.</p>
+        <div class="steps-wrap" data-draw>
+          <span class="steps-line" aria-hidden="true"></span>
+          <ol class="grid grid-4 steps">
+            <li class="card step" data-reveal>
+              <span class="caption step-num">01</span>
+              <h3 class="card-title"><a class="card-link" href="#story-outbound">Signal</a></h3>
+              <p>Collect buying signals: hiring, form fills, CRM activity and LinkedIn.</p>
+              <span class="more" aria-hidden="true">See a build ›</span>
             </li>
-            <li class="process-step" data-reveal>
-              <span class="step-num">02</span>
-              <h3>Score</h3>
+            <li class="card step" data-reveal>
+              <span class="caption step-num">02</span>
+              <h3 class="card-title"><a class="card-link" href="#story-tnsc">Score</a></h3>
               <p>Rank accounts with clear rules that anyone can check.</p>
+              <span class="more" aria-hidden="true">See a build ›</span>
             </li>
-            <li class="process-step" data-reveal>
-              <span class="step-num">03</span>
-              <h3>Enrich</h3>
+            <li class="card step" data-reveal>
+              <span class="caption step-num">03</span>
+              <h3 class="card-title"><a class="card-link" href="#story-clay">Enrich</a></h3>
               <p>Use paid data and AI only where they add value.</p>
+              <span class="more" aria-hidden="true">See a build ›</span>
             </li>
-            <li class="process-step" data-reveal>
-              <span class="step-num">04</span>
-              <h3>Act</h3>
-              <p>Draft, route and notify automatically, with a person approving customer-facing messages.</p>
+            <li class="card step" data-reveal>
+              <span class="caption step-num">04</span>
+              <h3 class="card-title"><a class="card-link" href="#story-n8n">Act</a></h3>
+              <p>Draft, route and notify automatically. A person approves customer-facing messages.</p>
+              <span class="more" aria-hidden="true">See a build ›</span>
             </li>
           </ol>
         </div>
       </div>
     </section>
 
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-gray skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Skills</p>
+          <h2 class="headline" id="skills-title">Skills and tools.</h2>
+          <p class="subhead">Seven areas, grouped by the work they support.</p>
+        </header>
+
+        <ul class="skill-list">
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Revenue and sales operations</h3>
+            <p class="caption">CRM administration, lead scoring and routing, MQL-to-SQL handoff, attribution reporting. HubSpot Revenue Operations certification.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="HubSpot Marketing Hub and Sales Hub"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">HubSpot Marketing Hub and Sales Hub</span></li>
+              <li title="Salesforce"><img class="brand-logo" src="assets/img/logos/salesforce.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Salesforce</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Go-to-market and demand generation</h3>
+            <p class="caption">GTM strategy, ICP, ABM, outbound email and LinkedIn, lifecycle email, webinars, intent data.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="HubSpot"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">HubSpot</span></li>
+              <li title="Mailchimp"><img class="brand-logo" src="assets/img/logos/mailchimp.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Mailchimp</span></li>
+              <li title="Clay"><img class="brand-logo" src="assets/img/logos/clay.png" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Clay</span></li>
+              <li title="Apollo.io"><img class="brand-logo" src="assets/img/logos/apollo.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Apollo.io</span></li>
+              <li title="6sense"><img class="brand-logo" src="assets/img/logos/6sense.png" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">6sense</span></li>
+              <li title="LinkedIn Sales Navigator"><img class="brand-logo" src="assets/img/logos/linkedin.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">LinkedIn Sales Navigator</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Performance marketing</h3>
+            <p class="caption">SEO, AEO, GEO, A/B testing, incrementality testing.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="Google Ads"><img class="brand-logo" src="assets/img/logos/google-ads.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Google Ads</span></li>
+              <li title="Meta Ads Manager"><img class="brand-logo" src="assets/img/logos/meta.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Meta Ads Manager</span></li>
+              <li title="LinkedIn Campaign Manager"><img class="brand-logo" src="assets/img/logos/linkedin.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">LinkedIn Campaign Manager</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Tracking and analytics</h3>
+            <p class="caption">Conversion tracking, Meta Pixel, LinkedIn Insight Tag, UTM tracking.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="Google Tag Manager"><img class="brand-logo" src="assets/img/logos/google-tag-manager.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Google Tag Manager</span></li>
+              <li title="GA4"><img class="brand-logo" src="assets/img/logos/google-analytics.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">GA4</span></li>
+              <li title="BigQuery"><img class="brand-logo" src="assets/img/logos/bigquery.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">BigQuery</span></li>
+              <li title="SQL"><img class="brand-logo" src="assets/img/logos/sql.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">SQL</span></li>
+              <li title="Power BI"><img class="brand-logo" src="assets/img/logos/power-bi.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Power BI</span></li>
+              <li title="Tableau"><img class="brand-logo" src="assets/img/logos/tableau.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Tableau</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">AI automation and GTM engineering</h3>
+            <p class="caption">RAG, AI agents, REST APIs, webhooks.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="n8n"><img class="brand-logo" src="assets/img/logos/n8n.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">n8n</span></li>
+              <li title="Make"><img class="brand-logo" src="assets/img/logos/make.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Make</span></li>
+              <li title="Zapier"><img class="brand-logo" src="assets/img/logos/zapier.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Zapier</span></li>
+              <li title="OpenAI"><img class="brand-logo" src="assets/img/logos/openai.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">OpenAI</span></li>
+              <li title="Claude"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Claude</span></li>
+              <li title="LangChain"><img class="brand-logo" src="assets/img/logos/langchain.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">LangChain</span></li>
+              <li title="LangGraph"><img class="brand-logo" src="assets/img/logos/langgraph.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">LangGraph</span></li>
+              <li title="MCP"><img class="brand-logo" src="assets/img/logos/mcp.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">MCP</span></li>
+              <li title="Pydantic"><img class="brand-logo" src="assets/img/logos/pydantic.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Pydantic</span></li>
+              <li title="Python"><img class="brand-logo" src="assets/img/logos/python.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Python</span></li>
+              <li title="Docker"><img class="brand-logo" src="assets/img/logos/docker.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Docker</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Web development</h3>
+            <p class="caption">HubSpot CMS and WordPress sites. Builds with Claude Code, Cursor and Lovable.</p>
+            <ul class="logo-row" aria-label="Tools">
+              <li title="HubSpot CMS"><img class="brand-logo" src="assets/img/logos/hubspot.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">HubSpot CMS</span></li>
+              <li title="WordPress"><img class="brand-logo" src="assets/img/logos/wordpress.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">WordPress</span></li>
+              <li title="HTML"><img class="brand-logo" src="assets/img/logos/html5.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">HTML</span></li>
+              <li title="CSS"><img class="brand-logo" src="assets/img/logos/css.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">CSS</span></li>
+              <li title="JavaScript"><img class="brand-logo" src="assets/img/logos/javascript.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">JavaScript</span></li>
+              <li title="Claude Code"><img class="brand-logo" src="assets/img/logos/claude.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Claude Code</span></li>
+              <li title="Cursor"><img class="brand-logo" src="assets/img/logos/cursor.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy" decoding="async" /><span class="sr-only">Cursor</span></li>
+            </ul>
+          </li>
+          <li class="card skill" data-reveal>
+            <h3 class="card-title">Executive leadership</h3>
+            <p class="caption">P&amp;L management, budgeting and forecasting, pricing, C-suite stakeholders, hiring, SOPs.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
-        <div class="about-visual" data-reveal aria-hidden="true">
-          <!-- TODO: swap this monogram for a portrait: <img src="assets/img/bhoomika.webp" alt="Portrait of Bhoomika Patel" width="480" height="560"> -->
-          <div class="about-orb">
-            <span>BP</span>
-          </div>
-        </div>
+        <!-- TODO: replace assets/bhoomika.jpg with a professional photo (square, at least 960 x 960). -->
+        <img class="about-photo" src="assets/bhoomika.jpg" alt="Bhoomika Patel" width="480" height="480" loading="lazy" decoding="async" data-reveal />
         <div class="about-copy" data-reveal>
-          <p class="kicker">About</p>
-          <h2 class="section-title" id="about-title">Hi, I'm Bhoomika.</h2>
-          <p class="about-role">GTM leadership · Demand generation · Revenue operations</p>
-          <p>I lead go-to-market teams and build the systems behind them, from ICP and campaigns to routing, reporting and AI automation. I'm Head of Performance at True North Sage Consultants, where I lead a team of 6, and co-founder of Mercatique Consultant, a firm of 33+ people serving 25+ clients in 13 markets.</p>
-          <p>I have 8+ years of experience: 3 in B2B marketing, revenue operations and AI automation, and 5+ in IoT and smart home systems integration. I'm based in Toronto and open to relocating anywhere in Canada.</p>
-
-          <h3 class="about-sub">How I work.</h3>
-          <ul class="bring">
-            <li><b>Strategy first.</b> I start with the ideal customer, not the tool.</li>
-            <li><b>Clear logic.</b> Every decision can be explained.</li>
-            <li><b>Easy to hand over.</b> Every system is documented so the team can run it.</li>
-          </ul>
+          <p class="eyebrow">About</p>
+          <h2 class="headline" id="about-title">Hi, I'm Bhoomika.</h2>
+          <p class="about-role">Revenue Operations · GTM leadership · Demand generation</p>
+          <p>I'm Head of Performance at True North Sage Consultants, where I lead a team of 6. I also co-founded Mercatique Consultant, a firm of 33+ people serving 25+ clients in 13 markets. I build the revenue systems behind both, from ICP to routing and reporting.</p>
+          <p>I have 8+ years of experience: 3 in B2B marketing, revenue operations and AI automation, and 5+ in IoT systems integration. I'm based in Toronto and open to relocating anywhere in Canada.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <div class="container faq-inner">
+    <section class="section section-gray faq" id="faq" aria-labelledby="faq-title">
+      <div class="container-text">
         <header class="section-head" data-reveal>
-          <p class="kicker">FAQ</p>
-          <h2 class="section-title" id="faq-title">Common questions.</h2>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="headline" id="faq-title">Common questions.</h2>
         </header>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>Which roles are you targeting?</summary>
-            <p>Full-time GTM leadership, demand generation and revenue operations roles.</p>
+            <p>Revenue Operations first: RevOps Manager and Head of RevOps. I'm also open to GTM and demand generation leadership roles. All full-time.</p>
           </details>
           <details class="faq-item">
             <summary>Where are you based, and will you relocate?</summary>
@@ -982,36 +833,34 @@
             <summary>Can you work with our existing tools?</summary>
             <p>In most cases, yes. I've worked with HubSpot, Salesforce, Clay, 6sense, Apollo.io, n8n, Make and Zapier. If a tool is outside my experience, I'll say so upfront.</p>
           </details>
+          <!-- TODO (Bhoomika): write the answer below, then delete the word "hidden" from the next line to show this question. -->
+          <details class="faq-item" hidden>
+            <summary>When can you start?</summary>
+            <p>TODO</p>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card" data-reveal>
-          <p class="kicker">Contact</p>
-          <h2 class="contact-title" id="contact-title">Let's work <span class="gradient-text">together.</span></h2>
-          <p class="section-lede">Hiring for a GTM or demand generation role? Email me. I'm in Toronto and open to relocation across Canada.</p>
-
-          <div class="contact-paths contact-paths-single">
-            <div class="contact-path">
-              <p class="path-tag">Careers</p>
-              <h3>Discuss a role.</h3>
-              <p>GTM leadership, demand generation and revenue operations roles.</p>
-              <a class="btn btn-primary btn-sm" href="mailto:itsbhoomikapatel@gmail.com?subject=Role%20opportunity%20for%20Bhoomika&amp;body=Hi%20Bhoomika%2C%0A%0ARole%3A%20%0ACompany%3A%20%0ALocation%20and%20work%20arrangement%20(remote%20%2F%20hybrid%20%2F%20in%20person)%3A%20%0ALink%20to%20job%20description%3A%20%0A%0A">Email about a role</a>
-              <a class="text-link" href="#experience">View experience →</a>
-            </div>
+      <div class="container-text">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Contact</p>
+          <h2 class="headline" id="contact-title">Let's talk.</h2>
+          <p class="subhead">Hiring for RevOps, GTM or demand generation? Email me.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:itsbhoomikapatel@gmail.com?subject=Role%20opportunity%20for%20Bhoomika&amp;body=Hi%20Bhoomika%2C%0A%0ARole%3A%20%0ACompany%3A%20%0ALocation%20and%20work%20arrangement%20(remote%20%2F%20hybrid%20%2F%20in%20person)%3A%20%0ALink%20to%20job%20description%3A%20%0A%0A">Email me</a>
+            <a class="btn btn-ghost" href="resume.pdf" download="Bhoomika-Patel-Resume.pdf">Download résumé</a>
           </div>
-
-          <div class="contact-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-copy="itsbhoomikapatel@gmail.com">Copy email: itsbhoomikapatel@gmail.com</button>
-          </div>
+        </header>
+        <div class="contact-more" data-reveal>
+          <button type="button" class="chip" data-copy="itsbhoomikapatel@gmail.com">Copy email: itsbhoomikapatel@gmail.com</button>
           <ul class="socials">
-            <li><a href="https://www.linkedin.com/in/aigtmp/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <li><a href="https://www.linkedin.com/in/aigtmp/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
               LinkedIn</a></li>
-            <li><a href="https://github.com/BhoomikaPateI" target="_blank" rel="noopener" aria-label="GitHub">
+            <li><a href="https://github.com/BhoomikaPateI" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.3 12.3 0 0 0-6.4 0C6.1 1.2 5 1.5 5 1.5a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.5 8.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/></svg>
               GitHub</a></li>
           </ul>
@@ -1044,7 +893,7 @@
       </button>
       <img data-src="assets/img/clay-signal-based-lead-gen.webp" alt="Clay table of Canadian software companies with 11–200 employees, with columns for open jobs, job openings, sales model, contacts, work email, personalized cold email, lead score and lead category." width="2000" height="440" />
     </div>
-    <p class="lightbox-hint">Scroll sideways to see every column.</p>
+    <p class="lightbox-hint">Sample data. Scroll sideways to see every column.</p>
   </dialog>
 
   <dialog class="lightbox lightbox-shot" id="lightbox-powerbi" aria-label="Peakfield demand gen and pipeline dashboard in Power BI" style="width:min(96vw, 1101px)">
