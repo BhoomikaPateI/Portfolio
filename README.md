@@ -1,6 +1,6 @@
 # bhoomikapatel.com
 
-Portfolio site for Bhoomika Patel, positioned as a Revenue Operations (RevOps), GTM and demand generation leader. Based in Toronto and open to relocation across Canada.
+Portfolio site for Bhoomika Patel, positioned for RevOps, demand generation, GTM and AI automation roles. Based in Toronto and open to relocation across Canada.
 
 - Static HTML, CSS and vanilla JavaScript. No build step, no frameworks and no third-party scripts
 - Apple-style design built on one set of tokens at the top of `assets/css/style.css`
@@ -14,7 +14,7 @@ index.html                 home page
 projects/                  one page per project: three HubSpot builds and the Power BI dashboard
 mql-routing/               short address that opens the MQL routing project page
 resume.pdf                 the résumé the nav, Experience and Contact link to (add this file)
-assets/bhoomika.jpg        About photo (a grey placeholder until you replace it)
+assets/bhoomika.jpg        About photo (square, 800 x 800)
 assets/css/style.css       design tokens and every shared style, plus the home page sections
 assets/css/case.css        project pages: flow charts, calculators and the dashboard
 assets/fonts/              Inter 400, 600 and 700 (woff2) and its licence
@@ -48,13 +48,14 @@ Everything visual comes from the `:root` block at the top of `assets/css/style.c
 Nav, Hero, Results, The short version, RevOps, Work, Leadership, Experience, Approach, Skills, About, FAQ, Contact, Footer.
 
 - **Nav:** the links show in the bar when they fit and collapse to a menu when they don't. The same header is on every page.
-- **Pip:** the SVG is in the hero in `index.html`, the idle loops are CSS in `style.css` and the toss, blink and eye tracking are in `assets/js/pip.js`. Pip pauses offscreen, in a hidden tab and when the pause button is pressed.
-- **Work:** three featured builds (`.feature`) and four cards (`.story`). The n8n and Clay cards open in place. The other two link to their project pages.
+- **Hero:** eyebrow with the four target areas, the headline, then five skills (three on the first line, two on the second, one per line on phones).
+- **Pip:** the drawing is in the hero in `index.html`, the idle loops are CSS in `style.css` and the toss, blink and eye tracking are in `assets/js/pip.js`. Pip pauses offscreen, in a hidden tab and when the pause button is pressed. The parts that loop (float, shadow, antenna glow) and the tossed lead and check are separate layers, so the browser animates them without redoing layout. Keep it that way: animating shapes inside the SVG in a loop makes phones work on every frame.
+- **Work:** seven builds, each on its own tile (`.feature`) with three numbers, three highlights, a "How it works" disclosure and its demo. Order: MQL routing, TNSC Lead Intelligence Engine, Peakfield dashboard, signal-based outbound, persona nurture, AI lead responder, Clay lead gen. The first three are the ones a visitor can open and use.
+- **Certifications:** six entries in the Experience section, each with a "Show credential ›" link to the issuer's own page.
 
 ## Edit content
 Search `index.html` for `TODO` to find what's still open:
 
-- **Photo:** replace `assets/bhoomika.jpg` with a square photo (960 x 960 or larger). Keep the file name.
 - **FAQ, "When can you start?":** write the answer, then delete the word `hidden` from that question's `<details>` tag.
 
 **Résumé:** the nav, the Experience section and the Contact section link to `resume.pdf` in the site root. Add the file there. The PDF is public once uploaded, so check what contact details it shows.
@@ -66,6 +67,14 @@ Every number on the site comes from the December 2026 resume or from a project's
 Demo projects lead with what was built (steps, measures, rules), not with a demo company's simulated performance.
 
 The site is for full-time roles only. The Services section and consulting options were removed in December 2026, so don't add project or consulting calls to action.
+
+## Speed
+The home page sends about 80KB on first load and has no third-party scripts. In a Lighthouse test on a simulated slow 4G phone it shows content in about 1.1s and finishes its largest paint in about 1.7s. On desktop both are under 0.5s. What keeps it there:
+
+- Text files are compressed by the server (`mod_deflate` in `.htaccess`). Check this is active on the host.
+- Fonts are self-hosted and only one weight is preloaded.
+- Images below the hero load lazily and have a set width and height.
+- Scripts are deferred and small. Pip's script is under 3KB.
 
 ## Project pages
 Four projects have their own page in `projects/`: MQL routing and speed-to-lead, signal-based outbound, persona nurture and the Peakfield Power BI dashboard.

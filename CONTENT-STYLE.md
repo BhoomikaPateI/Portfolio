@@ -9,7 +9,8 @@ Use this guide when adding or editing copy on the site. It combines three rules:
 ## 1. Length
 | Element | Rule | Example on the site |
 |---|---|---|
-| Headline | 2 to 6 words, sentence case, ends with a period. Fragments are fine | "Revenue, engineered." · "Selected work." |
+| Hero | Eyebrow with the four target areas, a headline that starts with "I", then five skills in plain words | "I build systems that grow revenue." |
+| Headline | 2 to 6 words, sentence case, ends with a period. Fragments are fine | "Selected work." · "Rules first. Then AI." |
 | Subhead | One sentence, 20 words at most, stating the benefit | "I hire, set goals, coach and review results every week." |
 | Project headline | Up to 8 words | "Every account, ranked and explained." |
 | Card title | 2 to 5 words, no period | "Scoring and routing" |
@@ -21,7 +22,7 @@ Use this guide when adding or editing copy on the site. It combines three rules:
 One idea and one primary action per section. Join no more than 3 items with " · " in one line.
 
 ## 2. Project structure
-Featured project (full-width tile):
+Every project gets its own full-width tile:
 1. **Label:** project name · tool (14px)
 2. **Headline:** what the system does
 3. **One line:** the summary
@@ -29,12 +30,12 @@ Featured project (full-width tile):
 5. **Impact:** 3 short bullets
 6. **How it works:** one disclosure holding the challenge, the approach and the technical details
 
-Visible copy is 60 words at most per project. The other projects are cards: label, headline, one line, one number and "See the build ›".
+Visible copy is about 60 words per project, not counting the demo. Put the builds a visitor can open and use first.
 
 ## 3. Plain language
 **Avoid** buzzwords and slogans:
 
-> leverage, synergy, seamless, cutting-edge, passionate, results-driven, innovative, world-class, game-changing, unlock, empower, supercharge, revolutionize, next-level, best-in-class, robust, holistic, scalable (as filler), "revenue engine", "signals in, revenue out", "outside my lane", "motion" (as in "GTM motion")
+> leverage, synergy, seamless, cutting-edge, passionate, results-driven, innovative, architect (as a verb), scale and scaled, end-to-end, add value, world-class, game-changing, unlock, empower, supercharge, revolutionize, next-level, best-in-class, robust, holistic, scalable (as filler), "revenue engine", "signals in, revenue out", "outside my lane", "motion" (as in "GTM motion")
 
 **Replace jargon** with everyday words, or explain it the first time it appears:
 

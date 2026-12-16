@@ -162,7 +162,6 @@ body {
   letter-spacing: -0.022em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 /* Until Inter arrives, scale the fallback to Inter's x-height so lines barely move.
    Skipped where Apple's system font is used, because nothing swaps there. */
@@ -491,22 +490,39 @@ button.text-link { text-align: left; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; width: 100%; }
 .hero-eyebrow { margin-top: 20px; color: var(--accent); }
 .hero-headline { margin-top: 8px; }
-.hero-subhead { margin-top: 12px; max-width: 23em; }
+/* Skills under the headline: three on the first line, two on the second. One per line on phones. */
+.hero-skills { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 16px; color: var(--text-2); }
+.hero-skills::after { content: ""; flex-basis: 100%; order: 1; }
+.hero-skills li:nth-child(n+4) { order: 2; }
+.hero-skills li + li::before { content: "·"; content: "·" / ""; margin-inline: 0.55em; }
+.hero-skills li:nth-child(4)::before { content: none; }
+@media (max-width: 734px) {
+  .hero-skills { flex-direction: column; align-items: center; margin-top: 12px; }
+  .hero-skills::after, .hero-skills li + li::before { content: none; }
+}
 .hero-caption { margin-top: 20px; }
 
-/* Pip, the mascot. A link to the work, so it is reachable by keyboard. */
+/* Pip, the mascot. A link to the work, so it is reachable by keyboard.
+   The stage is a 320 x 240 drawing. Layers are placed in percentages of it, so Pip scales as one. */
 .pip {
   position: relative; display: block;
   border-radius: var(--radius-tile);
   -webkit-tap-highlight-color: transparent;
 }
-.pip-art { display: block; height: var(--pip-h); width: auto; aspect-ratio: 4 / 3; overflow: visible; }
+.pip-stage { position: relative; display: block; height: var(--pip-h); aspect-ratio: 4 / 3; }
+.pip-art, .pip-float, .pip-hop { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.pip-art { overflow: visible; }
 .pip-art * { transform-box: fill-box; }
 #pip-arm-l { transform-origin: 100% 50%; rotate: -22deg; }
 #pip-arm-r { transform-origin: 0% 50%; rotate: 22deg; }
-#pip-eyes, #pip-check, #pip-halo, #pip-shadow { transform-origin: 50% 50%; }
+#pip-eyes { transform-origin: 50% 50%; }
 #pip-funnel { transform-origin: 50% 100%; }
-#pip-lead, #pip-check { opacity: 0; }
+.pip-shadow, .pip-halo, .pip-lead, .pip-check { position: absolute; border-radius: 50%; }
+.pip-shadow { left: 29.375%; top: 91.25%; width: 28.75%; height: 5.84%; background: #1d1d1f; opacity: 0.1; }
+.pip-halo { left: 41.25%; top: 10.83%; width: 5%; aspect-ratio: 1; background: #438ef2; opacity: 0.4; }
+.pip-lead { left: 63.125%; top: 51.67%; width: 3.75%; aspect-ratio: 1; background: #438ef2; opacity: 0; }
+.pip-check { left: 85.94%; top: 50.42%; width: 6.875%; aspect-ratio: 1; background: #2aa84a; opacity: 0; }
+.pip-check svg { display: block; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .pip-bubble {
   position: absolute; left: 60%; top: 2%;
@@ -521,19 +537,21 @@ button.text-link { text-align: left; }
 .pip:hover .pip-bubble, .pip:focus-visible .pip-bubble { opacity: 1; }
 
 /* Motion is opt-in: nothing below runs for visitors who ask for reduced motion.
-   The loops only play while the script marks Pip as live (on screen, tab visible, not paused). */
+   The three loops move whole layers with transform and opacity only, so they run on the
+   compositor and cost no layout. They play only while the script marks Pip as live
+   (on screen, tab visible, not paused). */
 @media (prefers-reduced-motion: no-preference) {
-  #pip-float { animation: pip-float 3s ease-in-out infinite paused; }
-  #pip-shadow { animation: pip-shadow 3s ease-in-out infinite paused; }
-  #pip-halo { animation: pip-pulse 2.2s ease-out infinite paused; }
-  .pip.is-live :is(#pip-float, #pip-shadow, #pip-halo) { animation-play-state: running; }
+  .pip-float { animation: pip-float 3s ease-in-out infinite paused; }
+  .pip-shadow { animation: pip-shadow 3s ease-in-out infinite paused; }
+  .pip-halo { animation: pip-pulse 2.2s ease-out infinite paused; }
+  .pip.is-live :is(.pip-float, .pip-shadow, .pip-halo) { animation-play-state: running; }
   .pip:hover #pip-arm-l, .pip:focus-visible #pip-arm-l { animation: pip-wave 0.5s ease-in-out 3; }
   .pip-bubble { translate: 0 6px; transition: opacity var(--dur-hover) var(--ease), translate var(--dur-hover) var(--ease); }
   .pip:hover .pip-bubble, .pip:focus-visible .pip-bubble { translate: 0 0; }
 }
-@keyframes pip-float { 50% { translate: 0 -6px; } }
-@keyframes pip-shadow { 50% { scale: 0.88 1; opacity: 0.07; } }
-@keyframes pip-pulse { from { scale: 1; opacity: 0.4; } to { scale: 2.4; opacity: 0; } }
+@keyframes pip-float { 50% { transform: translateY(-6px); } }
+@keyframes pip-shadow { 50% { transform: scaleX(0.88); opacity: 0.07; } }
+@keyframes pip-pulse { from { transform: scale(1); opacity: 0.4; } to { transform: scale(2.4); opacity: 0; } }
 @keyframes pip-wave { 0%, 100% { rotate: 40deg; } 50% { rotate: 68deg; } }
 
 /* Pause and play, so the loop can always be stopped */
@@ -575,7 +593,7 @@ button.text-link { text-align: left; }
 }
 
 /* ---------- 14. Work ---------- */
-/* Three featured builds on wide tiles. Copy and demo swap sides on every second tile. */
+/* Seven builds, each on its own wide tile. Copy and demo swap sides on every second tile. */
 .feature {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px;
   padding: 48px;
@@ -611,17 +629,17 @@ button.text-link { text-align: left; }
   rotate: -45deg;
 }
 
-/* "How it works ›" and "See the build ›" disclosures */
+/* "How it works ›" disclosure */
 .how { margin-top: 12px; }
-.how > summary, .story-more > summary {
+.how > summary {
   display: inline-flex; align-items: center; gap: 0.3em;
   min-height: 44px;
   color: var(--link); cursor: pointer; list-style: none;
 }
-.how > summary::-webkit-details-marker, .story-more > summary::-webkit-details-marker, .faq-item > summary::-webkit-details-marker { display: none; }
-.how > summary::after, .story-more > summary::after { content: "›"; display: inline-block; rotate: 0deg; }
-.how[open] > summary::after, .story-more[open] > summary::after { rotate: 90deg; }
-.how > summary:hover, .story-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.how > summary::-webkit-details-marker, .faq-item > summary::-webkit-details-marker { display: none; }
+.how > summary::after { content: "›"; display: inline-block; rotate: 0deg; }
+.how[open] > summary::after { rotate: 90deg; }
+.how > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .how-list { display: grid; gap: 12px; margin-top: 4px; }
 .how-list dt { font-size: var(--fs-caption); line-height: 1.43; letter-spacing: -0.016em; font-weight: 600; }
 .how-list dd { margin-top: 2px; color: var(--text-2); }
@@ -631,16 +649,16 @@ button.text-link { text-align: left; }
 
 /* Disclosures slide open where the browser can animate to auto height */
 @media (prefers-reduced-motion: no-preference) {
-  .how > summary::after, .story-more > summary::after, .faq-item > summary::before { transition: rotate 200ms var(--ease); }
+  .how > summary::after, .faq-item > summary::before { transition: rotate 200ms var(--ease); }
   @supports (interpolate-size: allow-keywords) {
-    :is(.how, .story-more, .faq-item)::details-content {
+    :is(.how, .faq-item)::details-content {
       interpolate-size: allow-keywords;
       overflow: clip; overflow-clip-margin: 8px;
       contain: layout;
       transition: block-size 300ms var(--ease), content-visibility 300ms;
       transition-behavior: allow-discrete;
     }
-    :is(.how, .story-more, .faq-item):not([open])::details-content { block-size: 0; }
+    :is(.how, .faq-item):not([open])::details-content { block-size: 0; }
   }
 }
 
@@ -687,6 +705,18 @@ button.text-link { text-align: left; }
 .mfc-fork { margin-top: 14px; border-bottom: 0; }
 .mfc-fork::before { content: ""; position: absolute; left: 50%; top: -16px; width: 2px; height: 14px; margin-left: -1px; background: var(--line); }
 .mfc-join { border-top: 0; }
+.mfc-split.is-3 { --n: 3; }
+.mfc-split.is-3 .mfc-fork::after, .mfc-split.is-3 .mfc-join::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%; margin-left: -1px; background: var(--line); }
+/* Only the first two of three branches continue */
+.mfc-join.is-left2 { align-self: flex-start; margin-left: calc(var(--col) / 2 - 1px); width: calc(var(--col) + var(--gap) + 2px); }
+.mfc-split.is-3 .mfc-join.is-left2::after { content: none; }
+/* Small phones: three branches do not fit side by side, so they stack under the question */
+@media (max-width: 420px) {
+  .mfc { --gap: 6px; }
+  .mfc-node, .mfc-branches > li { padding: 8px 6px; }
+  .mfc-split.is-3 .mfc-fork, .mfc-split.is-3 .mfc-join { display: none; }
+  .mfc-split.is-3 .mfc-branches { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+}
 .mfc-branches { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); width: 100%; }
 .mfc-branches > li { display: flex; flex-direction: column; justify-content: center; }
 
@@ -777,17 +807,6 @@ button.text-link { text-align: left; }
 }
 @keyframes cell-in { from { opacity: 0; translate: 0 4px; } }
 
-/* The other four builds */
-.stories { margin-top: var(--grid-gap); align-items: start; }
-.story > .caption + .card-title { margin-top: 4px; }
-.story-stat { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
-.story-stat b { color: var(--text); }
-.story-more { width: 100%; margin-top: 8px; }
-.story-body { display: grid; gap: 20px; padding-top: 12px; }
-.story-body > .ticks, .story-body > .feature-links { margin-top: 0; }
-.story-body .ticks li { color: var(--text); }
-.story > .more { padding-top: 16px; }
-
 /* ---------- 15. Leadership ---------- */
 .card-tag { margin-bottom: 4px; }
 .card-stats { display: flex; gap: 12px; width: 100%; margin-top: auto; padding-top: 28px; }
@@ -811,12 +830,16 @@ button.text-link { text-align: left; }
   .tl-item { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
   .tl-when { padding-top: 0; }
 }
-.creds { gap: 32px var(--grid-gap); margin-top: 40px; }
-.cred-list { display: grid; gap: 16px; margin-top: 16px; }
+.creds { display: grid; gap: 40px; margin-top: 40px; }
+.cred-list { display: grid; gap: 20px var(--grid-gap); margin-top: 16px; }
+.cred-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.edu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 734px) { .cred-grid, .edu-grid { grid-template-columns: minmax(0, 1fr); } }
 .cred-list li { display: flex; align-items: flex-start; gap: 14px; }
 .cred-list .brand-logo { width: 40px; height: 40px; padding: 6px; border-radius: 10px; }
 .cred-list b { display: block; }
-.cred-list span { display: block; font-size: var(--fs-caption); line-height: 1.43; letter-spacing: -0.016em; color: var(--text-2); }
+.cred-list .text-link { font-size: var(--fs-caption); letter-spacing: -0.016em; }
+.cred-list b + span { display: block; font-size: var(--fs-caption); line-height: 1.43; letter-spacing: -0.016em; color: var(--text-2); }
 
 /* ---------- 17. Approach (the dark section) ---------- */
 /* A line draws across the four steps and their numbers light up in turn. */
@@ -896,8 +919,8 @@ button.text-link { text-align: left; }
 }
 
 /* ---------- 20. Hover cards ---------- */
-/* One behaviour for every .card: RevOps tiles, the project grid, leadership cards,
-   Approach steps and skill groups. Nothing is hidden behind hover, so touch devices
+/* One behaviour for every .card: RevOps tiles, leadership cards, Approach steps
+   and skill groups. Nothing is hidden behind hover, so touch devices
    see the same content. */
 .card {
   translate: 0 0; scale: 1;   /* set at rest too, so a hover does not create a new stacking context */
@@ -907,9 +930,7 @@ button.text-link { text-align: left; }
 
 /* The whole card is the link: the title link is stretched over it */
 .card-link::after { content: ""; position: absolute; inset: 0; }
-.card:has(.card-link) :is(a:not(.card-link), button, summary) { position: relative; z-index: 1; }
-/* Cards that open in place: the "See the build" summary covers the card while it is closed */
-.story-more:not([open]) > summary::before { content: ""; position: absolute; inset: 0; }
+.card:has(.card-link) :is(a:not(.card-link), button) { position: relative; z-index: 1; }
 
 /* Hover */
 @media (hover: hover) {
@@ -918,21 +939,16 @@ button.text-link { text-align: left; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover { translate: 0 -4px; scale: 1.01; }
-  .card:hover .more, .card:hover .story-more:not([open]) > summary { translate: 4px 0; }
+  .card:hover .more { translate: 4px 0; }
 }
 
 /* Keyboard focus: the same lift, plus the ring drawn on the card */
-.card-link:focus-visible, .story-more:not([open]) > summary:focus-visible { outline: none; }
-.card:has(.card-link:focus-visible),
-.card:has(.story-more:not([open]) > summary:focus-visible) {
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) {
   outline: 2px solid var(--focus); outline-offset: 3px;
   box-shadow: var(--shadow-lift);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .card:has(.card-link:focus-visible),
-  .card:has(.story-more:not([open]) > summary:focus-visible) { translate: 0 -4px; scale: 1.01; }
+  .card:has(.card-link:focus-visible) { translate: 0 -4px; scale: 1.01; }
   .card:has(.card-link:focus-visible) .more { translate: 4px 0; }
 }
-
-/* An open build is content to read and use, so it stays put */
-.card:has(.story-more[open]), .card:has(.story-more[open]):hover { translate: 0 0; scale: 1; box-shadow: var(--shadow-rest); }
