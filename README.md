@@ -29,6 +29,7 @@ assets/img/og/             link-preview images, one per page
 sitemap.xml, robots.txt    for search engines
 favicon.svg
 .htaccess                  HTTPS + www redirect and caching (Apache/Hostinger)
+tools/bump-version.js      updates the ?v= value on CSS and JS links (run before each push)
 DEPLOY.md                  step-by-step Hostinger deployment
 CONTENT-STYLE.md           writing rules for site copy
 ```
