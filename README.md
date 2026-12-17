@@ -86,7 +86,7 @@ The MQL routing page is built around an industrial demand-response scenario (Ont
 - The rules in `assets/js/calculators.js` (score points, the 70-point threshold, tiers, persona keywords, wait times) come from the HubSpot builds. If a build changes, update the page text and the script together.
 - The MQL routing tile on the home page uses a simplified flow chart made of HTML lists (`.mfc`, styled in `style.css`).
 - These are demo builds on sample scenarios. Each page says so.
-- Screenshots live in `assets/img/proof/` as a full image and a `-thumb` version. Before adding a new one, cover any private email or street address and crop Gmail captures to the emails only.
+- Screenshots live in `assets/img/proof/` in three sizes: `-640` and `-1280` for the grid (the browser picks one by screen density) and `-full` for the full-size view. The `-full` file is twice the pixel size of the capture, so it stays sharp on high-density screens. Before adding a new one, cover any private email or street address and crop Gmail captures to the emails only. Capture new screenshots at 200% browser zoom so they start sharp.
 
 ## Power BI dashboard page
 `projects/peakfield-pipeline-dashboard.html` shows the dashboard in three ways: a web version that visitors can filter, a screenshot of the report, and a slot for the live Power BI report.
