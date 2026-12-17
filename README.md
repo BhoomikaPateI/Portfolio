@@ -11,8 +11,12 @@ Portfolio site for Bhoomika Patel, positioned for RevOps, Demand Generation, GTM
 ## Structure
 ```
 index.html                 home page
-projects/                  one page per project: three HubSpot builds and the Power BI dashboard
-mql-routing/               short address that opens the MQL routing project page
+mql-routing/               project page: MQL routing and speed to lead
+signal-based-outbound/     project page: signal-based outbound and deal handoff
+persona-nurture/           project page: persona nurture and sales handoff
+peakfield-dashboard/       project page: the Power BI dashboard
+projects/                  the old .html addresses, kept as redirects to the folders above
+work/, leadership/, …      one small folder per home page section (see Addresses)
 assets/bhoomika.jpg        About photo (square, 800 x 800)
 assets/css/style.css       design tokens and every shared style, plus the home page sections
 assets/css/case.css        project pages: flow charts, calculators and the dashboard
@@ -81,14 +85,14 @@ The home page is `https://www.bhoomikapatel.com/` and each section has its own a
 
 - Each of those is a small folder (`leadership/index.html`) that opens the home page at that section. The script in `assets/js/main.js` then puts the clean address back in the address bar.
 - Links in the page stay ordinary anchors (`#leadership`). From a project page, link to `../#work`, never `../index.html#work`.
-- On the home page, links to files start with `/` (`/assets/…`, `/projects/…`), so they keep working when the address bar shows `/leadership/`.
+- On the home page, links to files start with `/` (`/assets/…`, `/mql-routing/`), so they keep working when the address bar shows `/leadership/`.
 - To add a section: give it an `id`, copy one of the folders, change the two `#id` values in it, and add the id to `sectionPaths` in `main.js`.
 - `.htaccess` redirects any `/index.html` address to `/`.
 
 ## Project pages
-Four projects have their own page in `projects/`: MQL routing and speed-to-lead, signal-based outbound, persona nurture and the Peakfield Power BI dashboard.
+Four projects have their own page, each in its own folder: `/mql-routing/`, `/signal-based-outbound/`, `/persona-nurture/` and `/peakfield-dashboard/`. The old addresses under `/projects/…​.html` redirect to them, so links you have already shared keep working.
 
-The MQL routing page is built around an industrial demand-response scenario (Ontario IESO and PJM). Link to it directly in applications for that sector: `https://www.bhoomikapatel.com/projects/mql-routing-speed-to-lead.html`, or the short form `https://www.bhoomikapatel.com/mql-routing/`.
+The MQL routing page is built around an industrial demand-response scenario (Ontario IESO and PJM). Link to it directly in applications for that sector: `https://www.bhoomikapatel.com/mql-routing/`.
 
 - Each HubSpot page has the same sections: problem, what I built, flow chart with a simulator, calculator, setup, live test and skills used.
 - The flow chart is inline SVG. Each step has a `data-node` name and each connector a `data-edge` name, which the simulator uses to light up a path.
@@ -98,7 +102,7 @@ The MQL routing page is built around an industrial demand-response scenario (Ont
 - Screenshots live in `assets/img/proof/` in three sizes: `-640` and `-1280` for the grid (the browser picks one by screen density) and `-full` for the full-size view. The `-full` file is twice the pixel size of the capture, so it stays sharp on high-density screens. Before adding a new one, cover any private email or street address and crop Gmail captures to the emails only. Capture new screenshots at 200% browser zoom so they start sharp.
 
 ## Power BI dashboard page
-`projects/peakfield-pipeline-dashboard.html` shows the dashboard in three ways: a web version that visitors can filter, a screenshot of the report, and a slot for the live Power BI report.
+`peakfield-dashboard/index.html` shows the dashboard in three ways: a web version that visitors can filter, a screenshot of the report, and a slot for the live Power BI report.
 
 - The web version reads `assets/data/peakfield-data.js`. It holds totals by channel, segment, market, speed to lead, attribution and month. It has no company or contact fields.
 - The charts follow the DAX measures listed on the page. If the model changes, export the data again and update both.

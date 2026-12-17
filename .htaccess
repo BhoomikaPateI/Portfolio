@@ -18,6 +18,12 @@ DirectoryIndex index.html
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ https://www.bhoomikapatel.com/$1 [R=301,L]
 
+  # Project pages moved to folder-style addresses
+  RewriteRule ^projects/mql-routing-speed-to-lead\.html$ https://www.bhoomikapatel.com/mql-routing/ [R=301,L]
+  RewriteRule ^projects/signal-based-outbound\.html$ https://www.bhoomikapatel.com/signal-based-outbound/ [R=301,L]
+  RewriteRule ^projects/persona-nurture\.html$ https://www.bhoomikapatel.com/persona-nurture/ [R=301,L]
+  RewriteRule ^projects/peakfield-pipeline-dashboard\.html$ https://www.bhoomikapatel.com/peakfield-dashboard/ [R=301,L]
+
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
