@@ -76,6 +76,15 @@ The home page sends about 80KB on first load and has no third-party scripts. In 
 - Images below the hero load lazily and have a set width and height.
 - Scripts are deferred and small. Pip's script is under 3KB.
 
+## Addresses
+The home page is `https://www.bhoomikapatel.com/` and each section has its own address: `/work/`, `/revops/`, `/leadership/`, `/experience/`, `/approach/`, `/skills/`, `/about/`, `/faq/` and `/contact/`.
+
+- Each of those is a small folder (`leadership/index.html`) that opens the home page at that section. The script in `assets/js/main.js` then puts the clean address back in the address bar.
+- Links in the page stay ordinary anchors (`#leadership`). From a project page, link to `../#work`, never `../index.html#work`.
+- On the home page, links to files start with `/` (`/assets/…`, `/projects/…`), so they keep working when the address bar shows `/leadership/`.
+- To add a section: give it an `id`, copy one of the folders, change the two `#id` values in it, and add the id to `sectionPaths` in `main.js`.
+- `.htaccess` redirects any `/index.html` address to `/`.
+
 ## Project pages
 Four projects have their own page in `projects/`: MQL routing and speed-to-lead, signal-based outbound, persona nurture and the Peakfield Power BI dashboard.
 

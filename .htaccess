@@ -13,6 +13,11 @@ DirectoryIndex index.html
   RewriteRule \.md$ - [F,NC,L]
   RewriteRule (^|/)\.git - [F,L]
 
+  # /index.html -> / (and the same inside folders), so each page has one address.
+  # A link such as /index.html#leadership arrives at /#leadership.
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ https://www.bhoomikapatel.com/$1 [R=301,L]
+
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
