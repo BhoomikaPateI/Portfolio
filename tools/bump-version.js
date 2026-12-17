@@ -1,4 +1,5 @@
-// Updates the ?v= value on every local CSS and JS link in index.html and projects/*.html,
+// Updates the ?v= value on every local CSS and JS link in index.html and in each page folder
+// (mql-routing/index.html and so on),
 // so browsers load the new files after a deploy instead of a cached copy.
 //
 // Run from the site folder before each push:
@@ -11,8 +12,11 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
+// index.html plus every folder that holds its own index.html
 const pages = ['index.html'].concat(
-  fs.readdirSync(path.join(root, 'projects')).filter((f) => f.endsWith('.html')).map((f) => 'projects/' + f)
+  fs.readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.') && fs.existsSync(path.join(root, d.name, 'index.html')))
+    .map((d) => d.name + '/index.html')
 );
 
 // href="…css" or src="…js" that points to a file on this site, with or without an old ?v=
@@ -55,6 +59,6 @@ for (const page of pages) {
   const after = before.replace(LINK, (match, start, quote) => { count += 1; return start + '?v=' + version + quote; });
   if (after !== before) fs.writeFileSync(file, after);
   links += count;
-  console.log(String(count).padStart(2) + ' links  ' + page);
+  if (count) console.log(String(count).padStart(2) + ' links  ' + page);
 }
-console.log('v=' + version + ' set on ' + links + ' links in ' + pages.length + ' pages.');
+console.log('v=' + version + ' set on ' + links + ' links.');

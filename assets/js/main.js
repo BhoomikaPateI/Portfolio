@@ -10,6 +10,33 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
+  /* ---------- Clean addresses ----------
+     The address bar shows /leadership/ instead of /index.html#leadership, and / for the top.
+     Links stay ordinary #anchors, so they work without script and keyboard focus moves with them.
+     Once the browser has jumped to the anchor, the address is rewritten to the section's own path.
+     Each path is a real folder (leadership/index.html) that sends visitors back to this page. */
+  var isHome = !!document.getElementById('top');
+  var sectionPaths = ['work', 'revops', 'leadership', 'experience', 'approach', 'skills', 'about', 'faq', 'contact'];
+  function tidyAddress() {
+    var path = location.pathname.replace(/index\.html$/, '');
+    var hash = location.hash.slice(1);
+    var target = hash && document.getElementById(hash);
+    if (isHome && target) {
+      var section = target.closest('main > section');
+      path = section && sectionPaths.indexOf(section.id) > -1 ? '/' + section.id + '/' : '/';
+      hash = '';
+    } else if (hash === 'top' || hash === 'main') {
+      hash = '';
+    }
+    var next = path + location.search + (hash ? '#' + hash : '');
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
+  }
+  if (/^https?:$/.test(location.protocol)) {
+    window.addEventListener('hashchange', tidyAddress);
+    if (document.readyState === 'complete') tidyAddress();
+    else window.addEventListener('load', tidyAddress);
+  }
+
   /* ---------- Nav: a row when the links fit, a menu sheet when they don't ----------
      window.navFit is defined by the small inline script after the header, so the
      first measurement happens before the page paints. */

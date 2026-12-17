@@ -50,7 +50,7 @@
     if (still || !target) return;
     e.preventDefault();
     jump();
-    setTimeout(function () { target.scrollIntoView(); }, 260);
+    setTimeout(function () { location.hash = pip.hash; }, 260);
   });
   if (toggle && !still) {
     toggle.hidden = false;
